@@ -1,8 +1,14 @@
 \documentclass[12pt,openany]{book}
 
-%FIXME: for PRINT run for lulu or kdp, search for %PRINT
 
-%\usepackage{pdf14}
+% We can compile with latexml, though in that case
+% the list of notations and index does not work.
+\IfFileExists{latexml.sty}{%
+  \usepackage{latexml}%
+}{%
+  \newif\iflatexml
+  \latexmlfalse
+}
 
 \usepackage[shortlabels,inline]{enumitem}
 \usepackage{ifpdf}
@@ -332,6 +338,13 @@
 {\par\noindent\rule{\textwidth}{0.5pt}
 \end{figure}}
 
+% first argument is the figure name (without pdf_t) second argument is alttext
+\iflatexml
+  \newcommand{\mypdftfig}[2]{\includegraphics[alt={#2}]{figures/#1-pdftfig}}
+\else
+  \newcommand{\mypdftfig}[2]{\import{figures/}{#1.pdf_t}}
+\fi
+
 \theoremstyle{exercise}
 \newtheorem{exercise}{Exercise}[section]
 
@@ -443,9 +456,9 @@ Copyright \copyright 2014--2026 Ji{\v r}\'i Lebl
 %\begin{floatingfigure}{1.4in}
 %\vspace{-0.05in}
 \noindent
-\includegraphics[width=1.38in]{figures/license}
+\includegraphics[width=1.38in,artifact]{figures/license}
 \quad
-\includegraphics[width=1.38in]{figures/license2}
+\includegraphics[width=1.38in,artifact]{figures/license2}
 %\end{floatingfigure}
 
 \bigskip
@@ -1295,8 +1308,9 @@ We visualize the unit polydisc in two variables (bidisc)
 as in
 \figureref{fig:polydisc}
 by plotting against the moduli of the variables.
+
 \begin{myfig}
-\subimport*{figures/}{polydisc.pdf_t}
+\mypdftfig{polydisc}{ALTTEXT}
 \caption{The bidisc.\label{fig:polydisc}}
 \end{myfig}
 
@@ -1340,8 +1354,9 @@ depends on the moduli of the variables.
 Not every domain can be drawn like this, but if it can,
 it is called a \emph{Reinhardt domain}---more on this later.
 A picture of $\bB_2$ is in \figureref{fig:ball}.
+
 \begin{myfig}
-\subimport*{figures/}{ball.pdf_t}
+\mypdftfig{ball}{ALTTEXT}
 \caption{The ball $\bB_2$ as a Reinhardt domain.\label{fig:ball}}
 \end{myfig}
 
@@ -1623,6 +1638,7 @@ is called
 the \emph{\myindex{distinguished boundary}}.
 See \figureref{fig:polydisc-dist} for the distinguished boundary of the
 bidisc.
+
 \begin{myfig}
 \subimport*{figures/}{polydisc-dist.pdf_t}
 \caption{The distinguished boundary of $\D^2$.\label{fig:polydisc-dist}}
@@ -2276,11 +2292,12 @@ converges absolutely exactly on the set
 \end{equation*}
 The picture is definitely more complicated than a polydisc.
 See \figureref{fig:convergence-example-2}.
+\end{example}
+
 \begin{myfig}
 \subimport*{figures/}{convergence-example-2.pdf_t}
 \caption{Domain of convergence of $\sum_k z_1^kz_2^k$.\label{fig:convergence-example-2}}
 \end{myfig}
-\end{example}
 
 \begin{exbox}
 \begin{exercise}
@@ -3362,11 +3379,12 @@ in the boundary of $\bB_2$.  We then show that $\frac{\partial f}{\partial
 z_1} = 0$ on the vertical gray line (where the first component is fixed to
 be $\zeta$).  The right-hand side shows the disc where $z_1 = \zeta$ is
 fixed, which corresponds to the vertical gray line on the left.
+\end{proof}
+
 \begin{myfig}
-\subimport*{figures/}{rothstein.pdf_t}
+\mypdftfig{rothstein}{ALTTEXT}
 \caption{The proof of Rothstein's theorem.\label{fig:rothstein}}
 \end{myfig}
-\end{proof}
 
 The proof says that the reason why there is not even a proper mapping is the fact
 that the boundary of the polydisc contains analytic discs, while
@@ -4327,8 +4345,6 @@ In $\C^2$ if $m=1$ and $k=1$, see
 the proof).
 
 \begin{myfig}
-\newcommand{\hartogstext}{\parbox[t]{2.3in}{In diagrams, the Hartogs figure is
-often drawn as:}}
 \subimport*{figures/}{hartogs-figure.pdf_t}
 \caption{Hartogs figure.\label{fig:hartogs-figure}}
 \end{myfig}
@@ -4597,7 +4613,7 @@ and Continuous Versions of the Continuity Principle}, The Journal of
 Geometric Analysis, \textbf{32} (2022), Paper No. 226.}
 
 \begin{myfig}
-\subimport*{figures/}{contprinc1.pdf_t}
+\mypdftfig{contprinc1}{ALTTEXT}
 \caption{Continuity principle for extension of
 functions.\label{fig:contprinc1}}
 \end{myfig}
@@ -4715,7 +4731,7 @@ that is, the $r$ is infinitely differentiable.
 \end{defn}
 
 \begin{myfig}
-\subimport*{figures/}{deffun.pdf_t}
+\mypdftfig{deffun}{ALTTEXT}
 \caption{Local defining function for a domain.\label{fig:deffun}}
 \end{myfig}
 
@@ -5096,6 +5112,7 @@ is tangent to the circle, that is,
 $Xr = X(x^2+y^2-1) = (2x,2y) \cdot (y,-x) = 0$ on the circle---by chance, $Xr=0$ everywhere.
 The vector field $X$ is nonzero on the circle, so at each point it gives a
 basis of the tangent space.  See \figureref{fig:circle-tangent}.
+
 \begin{myfig}
 \subimport*{figures/}{circle-tangent.pdf_t}
 \caption{Tangent vector to a circle.\label{fig:circle-tangent}}
@@ -6857,7 +6874,7 @@ The picture is analogous for subharmonic functions for $n > 1$,
 but it is harder to draw.
 
 \begin{myfig}
-\subimport*{figures/}{convexfunc.pdf_t}
+\mypdftfig{convexfunc}{ALTTEXT}
 \caption{Convex function.\label{fig:convexfunc}}
 \end{myfig}
 
@@ -6942,7 +6959,7 @@ weighted more and more as $r \to 1$.
 See \figureref{fig:poisson-kernel}.
 
 \begin{myfig}
-\includegraphics[width=0.5\textwidth]{figures/poisson-kernel.pdf}
+\includegraphics[width=0.5\textwidth,alt={ALTTEXT}]{figures/poisson-kernel.pdf}
 \caption{Graph of $P_r$ for $r=0.5$,
 $r=0.7$, and $r=0.85$ on $[-\pi,\pi]$.\label{fig:poisson-kernel}}
 \end{myfig}
@@ -7472,7 +7489,7 @@ how these functions work,
 see \figureref{fig:graph-of-mollifier}.
 
 \begin{myfig}
-\includegraphics[width=0.5\textwidth]{figures/graph-of-mollifier.pdf}
+\includegraphics[width=0.5\textwidth,alt={ALTTEXT}]{figures/graph-of-mollifier.pdf}
 \caption{Graphs of $e^{-1/(1-x^2)}$,
 $\frac{1}{0.5}e^{-1/(1-{(x/0.5)}^2)}$, and
 $\frac{1}{0.25}e^{-1/(1-{(x/0.25)}^2)}$.\label{fig:graph-of-mollifier}}
@@ -7759,7 +7776,7 @@ The maximum principle shows that
 for all $z \in \overline{\Delta}$ and all $t > 0$.
 
 \begin{myfig}
-\subimport*{figures/}{radosthm.pdf_t}
+\mypdftfig{radosthm}{ALTTEXT}
 \caption{Proof of Rad\'o's theorem.\label{fig:radosthm}}
 \end{myfig}
 
@@ -7915,7 +7932,7 @@ we do replace discs with line segments,
 see the exercises below.
 
 \begin{myfig}
-\subimport*{figures/}{contprinc.pdf_t}
+\mypdftfig{contprinc}{ALTTEXT}
 \caption{Failure of the continuity principle.\label{fig:contprinc}}
 \end{myfig}
 
@@ -8057,6 +8074,7 @@ $c \in \C^n$ with $\snorm{c}=1$, the function $\xi \mapsto -\log \rho_c(a+b\xi)$
 subharmonic, then $\xi \mapsto - \log \rho(a+b\xi)$ is subharmonic,
 and we are done.
 See \figureref{fig:distfun-hartogs} for the setup.
+
 \begin{myfig}
 \subimport*{figures/}{distfun-hartogs.pdf_t}
 \caption{Largest disc in the direction of $c$.
@@ -9963,12 +9981,12 @@ where it is not zero.  Rad{\'o}'s theorem
 nonempty open subset of $\Delta$, it is identically zero on $\Delta$,
 meaning $f$ is zero on a nonempty open subset of $U$, and we are done by
 identity.
+\end{proof}
 
 \begin{myfig}
 \subimport*{figures/}{zero-onbound.pdf_t}
 \caption{Extending a function zero on the boundary.\label{fig:zero-onbound}}
 \end{myfig}
-\end{proof}
 
 \begin{exbox}
 \begin{exercise}
@@ -12120,6 +12138,7 @@ g(\zeta) \log \sabs{\zeta-z}^2 d \bar{\zeta}
 \log \sabs{\zeta-z}^2
 d \zeta \wedge d \bar{\zeta} .
 \end{equation*}
+
 \begin{myfig}
 %NOTE: Same as the figure for proof of Cauchy--Pompeiu
 \subimport*{figures/}{cauchy-pompeiu.pdf_t}
@@ -12353,7 +12372,7 @@ We define $\omega$ on $\Delta$ by simply letting $\omega =
 \omega_k$ on $\Delta_k$.
 
 \begin{myfig}
-\subimport*{figures/}{discsdolbeault.pdf_t}
+\mypdftfig{discsdolbeault}{ALTTEXT}
 \caption{Diagram for defining $\omega_{k+1}=\sigma + \bar{\partial}(\varphi \theta)$.
 The dotted line gives $\supp \varphi$.\label{fig:discsdolbeault}}
 \end{myfig}
@@ -12514,12 +12533,13 @@ Extension to all of $U$ is somewhat harder to prove.  See
 this specific case (exercise below).  Note that
 $H^{(0,1)}(U) = 0$, which you proved
 as an exercise in the previous section.
+\end{example}
+
 \begin{myfig}
-\subimport*{figures/}{extendingtoball.pdf_t}
+\mypdftfig{extendingtoball}{ALTTEXT}
 \caption{Extending $f$ from a hyperplane to the
 ball.  It is easy to extend to within the dotted lines.\label{fig:extendingtoball}}
 \end{myfig}
-\end{example}
 
 \begin{exbox}
 \begin{exercise}
@@ -12615,7 +12635,7 @@ neighborhood of $\{ z \in U : (z',0) \notin U \cap L \}$.
 See \figureref{fig:extendingcutoff}.
 
 \begin{myfig}
-\subimport*{figures/}{extendingcutoff.pdf_t}
+\mypdftfig{extendingcutoff}{ALTTEXT}
 \caption{The cutoff function $\chi$.
 Note that $\chi \equiv 0$ on a neighborhood of where it is not trivial
 to extend $\psi$.\label{fig:extendingcutoff}}
@@ -12788,12 +12808,13 @@ As $H^{(0,1)}(U) = 0$, there exists an $F \in \sO(U)$
 such that $F|_{U \cap L} = f$.  If there existed a $G \in \sO(W)$ that
 agreed with $F$ on $V$, then $G|_{W \cap L}$ would be an extension of $f$
 through $z_0$, which we know is impossible, so no such $G$ exists.
+\end{proof}
+
 \begin{myfig}
-\subimport*{figures/}{extendingdohVW.pdf_t}
+\mypdftfig{extendingdohVW}{ALTTEXT}
 \caption{Location of $z_0$ and the placement of $V$ and $L$ with
 respect to $U$ and $W$.\label{fig:extendingdohVW}}
 \end{myfig}
-\end{proof}
 
 If you think about what we really needed in the proof, it was not the cohomology
 vanishing, we needed the extension.  It is sufficient to extend from
@@ -14433,14 +14454,16 @@ $V' \times \partial D$.
 See \figureref{fig:wpreppoly} for the setup.
 We will consider the zeros of
 $z_n \mapsto f(z',z_n)$ for $z' \in V'$.  See \figureref{fig:wprepdiv}.
+
 \begin{myfig}
-\subimport*{figures/}{wpreppoly.pdf_t}
+\mypdftfig{wpreppoly}{ALTTEXT}
 \caption{Setting up the neighborhood $V$.  The two discs in
 \figureref{fig:wprepdiv} are the vertical thick black line and the
 thin dashed line.\label{fig:wpreppoly}}
 \end{myfig}
+
 \begin{myfig}
-\subimport*{figures/}{wprepdiv.pdf_t}
+\mypdftfig{wprepdiv}{ALTTEXT}
 \caption{The zeros of $z_n \mapsto f(z',z_n)$.\label{fig:wprepdiv}}
 \end{myfig}
 
@@ -14564,9 +14587,7 @@ and $c_0(z_1) = \alpha_1(z_1)\alpha_2(z_1) = -z_1$ are holomorphic.
 See \figureref{fig:sqrt}.
 
 \begin{myfig}
-\includegraphics[align=c,width=3.0in]{figures/realsqrt.pdf}
-\hspace{\fill}
-\includegraphics[align=c,width=3.0in]{figures/imagsqrt.pdf}
+\mypdftfig{realimagsqrt}{ALTTEXT}
 \caption{Graphs of the real and imaginary parts of both branches
 $\pm\sqrt{z_1}$.  A possible choice of branch $\alpha_1(z_1)$ is drawn darker; note the
 discontinuity of its imaginary part.
@@ -16197,9 +16218,7 @@ We define $\sF$ by repeating for each
 $q \in X_{\mathit{reg}} \cap V$.
 
 \begin{myfig}
-\medskip
-\subimport*{figures/}{Xsingvariety.pdf_t}
-\bigskip
+\mypdftfig{Xsingvariety}{ALTTEXT}
 \caption{Changing variables to make the discriminant not vanish at
 $q$, where $L$ is the line $\{z' = q'\}$ while $\widetilde{L}$
 is the tilted line $\{ \tilde{z}' = q' \}$.\label{fig:Xsingvariety}}
@@ -16504,15 +16523,16 @@ $\sigma^k$ is the identity.
 So $g(\xi)$ is a well-defined holomorphic function outside the origin.  Let
 $g(0) = 0$, and $g$ is holomorphic at $0$ by the Riemann extension theorem.
 See \figureref{fig:puiseux} for an example.
+\end{proof}
+
 \begin{myfig}
-\subimport*{figures/}{puiseux.pdf_t}
+\mypdftfig{puiseux}{ALTTEXT}
 \caption{Proving Puiseux with $m = k = 4$.  The permutation $\sigma$ takes
 $1$ to $2$, $2$ to $3$, $3$ to $4$,
 and $4$ to $1$.  As $\xi$ moves along the short circular arrow on the right, $\xi^4$
 moves along the long circular arrow on the left.  The definition of $g$ is
 given in the right-hand diagram.\label{fig:puiseux}}
 \end{myfig}
-\end{proof}
 
 \begin{exbox}
 \begin{exercise}
@@ -16652,7 +16672,7 @@ by $w = 0$, which is not contained in $M$.
 See \figureref{fig:hyperquadgraph}.
 
 \begin{myfig}
-\includegraphics[width=0.4\textwidth]{figures/hyperquadgraph.pdf}
+\includegraphics[width=0.4\textwidth,alt={ALTTEXT}]{figures/hyperquadgraph.pdf}
 \caption{A trace of the hypersurface in the $(\Re z_1,\Re z_2,\Im w)$
 space.  The traces of the two complex lines $L_0$ and $L_{\pi}$ in the plane
 $w=0$ corresponding to 
@@ -16745,8 +16765,7 @@ without mentioning the $U$ or $r$, one means some small enough
 representative of $\Sigma_q$ or the germ itself.
 
 \begin{myfig}
-\medskip
-\subimport*{figures/}{segrefig.pdf_t}
+\mypdftfig{segrefig}{ALTTEXT}
 \caption{Diagram of $\Sigma_q(U,r)$.
 The ``$M$'' is in quotation marks as it is really in the $z$ space, not in
 the diagonal, but we identify it with a subset of the diagonal in this
@@ -16933,12 +16952,12 @@ we would obtain a pluriharmonic function with a strict
 maximum on $Y$, which is impossible by the maximum principle for
 varieties that you proved in \exerciseref{exercise:maxprincsubvar}.
 The picture would look as in \figureref{fig:forndied}.
+\end{proof}
+
 \begin{myfig}
-\medskip
-\subimport*{figures/}{forndied.pdf_t}
+\mypdftfig{forndied}{ALTTEXT}
 \caption{Contradicting the maximum principle at $p$.\label{fig:forndied}}
 \end{myfig}
-\end{proof}
 
 \begin{example}
 The results above do not work

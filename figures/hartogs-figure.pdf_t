@@ -2,30 +2,23 @@
 \includegraphics{hartogs-figure.pdf}%
 \end{picture}%
 \setlength{\unitlength}{4144sp}%
-%
-\begingroup\makeatletter\ifx\SetFigFont\undefined%
-\gdef\SetFigFont#1#2#3#4#5{%
-  \reset@font\fontsize{#1}{#2pt}%
-  \fontfamily{#3}\fontseries{#4}\fontshape{#5}%
-  \selectfont}%
-\fi\endgroup%
-\begin{picture}(4797,2367)(436,-2011)
-\put(451,-781){\makebox(0,0)[rb]{\smash{{\SetFigFont{12}{14.4}{\familydefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$b$}%
-}}}}
-\put(2746,-1816){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\familydefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$\abs{z}$}%
-}}}}
-\put(3151,164){\makebox(0,0)[lb]{\smash{{\SetFigFont{12}{14.4}{\familydefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}\hartogstext}%
-}}}}
-\put(2116,-1951){\makebox(0,0)[b]{\smash{{\SetFigFont{12}{14.4}{\familydefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$1$}%
-}}}}
-\put(1801,-1951){\makebox(0,0)[b]{\smash{{\SetFigFont{12}{14.4}{\familydefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$c$}%
-}}}}
-\put(451,209){\makebox(0,0)[rb]{\smash{{\SetFigFont{12}{14.4}{\familydefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$\abs{w}$}%
-}}}}
-\put(451,-16){\makebox(0,0)[rb]{\smash{{\SetFigFont{12}{14.4}{\familydefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$1$}%
-}}}}
-\put(1351,-1951){\makebox(0,0)[b]{\smash{{\SetFigFont{12}{14.4}{\familydefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$a$}%
-}}}}
-\put(1576,-1006){\makebox(0,0)[b]{\smash{{\SetFigFont{12}{14.4}{\familydefault}{\mddefault}{\updefault}{\color[rgb]{0,0,0}$H$}%
-}}}}
+\begin{picture}(5543,2404)(436,-2024)
+\put(451,-781){\makebox(0,0)[rb]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$b$}%
+}}}
+\put(2746,-1816){\makebox(0,0)[lb]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$\abs{z}$}%
+}}}
+\put(2116,-1951){\makebox(0,0)[b]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$1$}%
+}}}
+\put(1801,-1951){\makebox(0,0)[b]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$c$}%
+}}}
+\put(451,209){\makebox(0,0)[rb]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$\abs{w}$}%
+}}}
+\put(451,-16){\makebox(0,0)[rb]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$1$}%
+}}}
+\put(1351,-1951){\makebox(0,0)[b]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$a$}%
+}}}
+\put(5964,119){\makebox(0,0)[rb]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}\parbox{6cm}{In diagrams, the Hartogs figure is often drawn as:}}%
+}}}
+\put(1576,-1006){\makebox(0,0)[b]{\smash{\fontsize{12}{14.4}\normalfont {\color[rgb]{0,0,0}$H$}%
+}}}
 \end{picture}%
