@@ -905,3 +905,6 @@ cite                 { font-style: normal; }
   margin-left: 1em;
 }
 
+body, .ltx_page_main {
+  font-size: 1.25rem;
+}
