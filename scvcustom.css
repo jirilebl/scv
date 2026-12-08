@@ -1,0 +1,42 @@
+/* Custom styling shared by the HTML (runlatexml.sh) and EPUB
+ * (runlatexml-epub.sh) versions.  Loaded last, after the default
+ * LaTeXML/scvstyle.css and ltx-book.css. */
+
+/* Title page: latexml's own title block, styled like the PDF title page */
+.ltx_document > .ltx_title_document {
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 200%;
+  text-align: right;
+  margin: 1em 0 0 0;
+  padding-bottom: 0.3em;
+  border-bottom: 5pt solid black;
+}
+.ltx_document > .ltx_subtitle {
+  font-family: sans-serif;
+  font-style: oblique;
+  font-size: 130%;
+  text-align: right;
+  margin: 0.6em 0 0 0;
+  padding: 0;
+}
+.ltx_document > .ltx_authors {
+  font-weight: bold;
+  text-align: right;
+  margin: 2em 0 0.5em 0;
+}
+
+/* myfig: LaTeXML drops \vspace inside figures, so the spacing between the
+ * horizontal rules, the graphic and the caption is done here. */
+figure.ltx_figure > .ltx_rule:first-child { margin-bottom: 12pt; }
+figure.ltx_figure > .ltx_rule:last-child { margin-top: 12pt; }
+figure.ltx_figure > .ltx_caption { margin-top: 8pt; }
+
+/* latexml_oxide puts both a superscript mark (ltx_note_mark) and a plain
+ * tag (ltx_tag_note) in the footnote box, so the number shows twice.
+ * Keep the mark, hide the tag. */
+.ltx_note_content > .ltx_tag_note { display: none; }
+
+/* exbox: latexml's leftbar sets a 3pt bar inline; match the 1pt bar of the
+ * PDF (needs !important to beat the inline style) */
+.ltx_framed_left { border-left-width: 1pt !important; }

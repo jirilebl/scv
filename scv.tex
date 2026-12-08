@@ -1,5 +1,6 @@
 \documentclass[12pt,openany]{book}
 
+% for PRINT run for lulu or kdp, search for %PRINT
 
 % We can compile with latexml, though in that case
 % the list of notations and index does not work.
@@ -22,14 +23,12 @@
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{import}
-\usepackage{vogtwidebar}
 \usepackage{nicefrac}
 \usepackage{mathdots}
 \usepackage{microtype}
 \usepackage{cancel}
 \usepackage{framed}
 \usepackage{varioref}
-\usepackage{tabto}
 
 \usepackage{tikz}
 \usetikzlibrary{cd}
@@ -41,22 +40,38 @@
   \DeclareGraphicsExtensions{.pdf}
 \fi
 
+\iflatexml
+  \newcommand{\widebar}[1]{\overline{#1}}
+\else
+  \providecommand{\lxFcn}[1]{#1}
+  \providecommand{\lxID}[1]{#1}
+  \usepackage{vogtwidebar}
+  \usepackage{tabto}
+  \usepackage{cellspace}
+\fi 
 
-\usepackage{cellspace}
-\usepackage[toc,nopostdot,sort=use,automake]{glossaries}
+\iflatexml
+  \usepackage[toc,nopostdot,sort=use]{glossaries}
+\else
+  \usepackage[toc,nopostdot,sort=use,automake]{glossaries}
+\fi
 
-%Palatino
-\usepackage[theoremfont]{newpxtext}
-\usepackage[vvarbb]{newpxmath}
-\linespread{1.05}
-\usepackage[scr=boondoxo]{mathalfa} % but we want the nice fancy script fonts
+\iflatexml
+  %FIXME: font setup for latexml should go here
+\else
+  %Palatino
+  \usepackage[theoremfont]{newpxtext}
+  \usepackage[vvarbb]{newpxmath}
+  \linespread{1.05}
+  \usepackage[scr=boondoxo]{mathalfa} % but we want the nice fancy script fonts
 
-\usepackage[T1]{fontenc}
+  \usepackage[T1]{fontenc}
 
-%symmetric for web
-\usepackage[inner=1.2in,outer=1.2in,top=1in,bottom=1in]{geometry}
-%PRINT asymetric for book
-%\usepackage[inner=1.4in,outer=1.0in,top=1in,bottom=1in]{geometry}
+  %symmetric for web
+  \usepackage[inner=1.2in,outer=1.2in,top=1in,bottom=1in]{geometry}
+  %PRINT asymetric for book
+  %\usepackage[inner=1.4in,outer=1.0in,top=1in,bottom=1in]{geometry}
+\fi
 
 \usepackage[margin=10pt,font=small,labelfont=bf,labelsep=colon,singlelinecheck=false]{caption}
 
@@ -74,14 +89,21 @@
 
 
 \usepackage{url}
-\usepackage{imakeidx}
+\iflatexml
+  %use makeidx for latexml
+  \usepackage{makeidx}
+\else
+  \usepackage{imakeidx}
+\fi
 \PassOptionsToPackage{hyphens}{url}
 \usepackage{hyperref} % do NOT set [ocgcolorlinks] here!
 
-%If you have an older tex installation you might need
-%to comment out the next line:
-%PRINT (COMMENT OUT FOR PRINT)
-\usepackage[ocgcolorlinks]{ocgx2} %perhaps run without for lulu/kdp
+\iflatexml
+  %don't use ocgx2 for latexml
+\else
+  %PRINT (COMMENT OUT FOR PRINT)
+  \usepackage[ocgcolorlinks]{ocgx2} %perhaps run without for lulu/kdp
+\fi
 
 \usepackage[shortalphabetic,msc-links]{amsrefs}
 
@@ -96,21 +118,38 @@
 
 \definecolor{gray75}{gray}{0.75}
 
-\titleformat{\chapter}[hang]{\Huge\bfseries\filleft}%
-{\thechapter\hspace*{10pt}{\textcolor{gray75}{$\backslash\!\!\backslash$}}}%
-{10pt}%
-{}
-[\vspace{-1ex}\rule{0.5\textwidth}{0.5pt}\rule{0.5\textwidth}{1pt}]
+\iflatexml
+  \titleformat{\chapter}[hang]{\huge\bfseries\filleft}%
+  {\thechapter\hspace*{10pt}{\textcolor{gray}{\textbackslash\textbackslash}}}%
+  {10pt}%
+  {}
 
-\titleformat{\section}[hang]{\Large\bfseries}%
-{\thesection\hspace*{10pt}{\textcolor{gray75}{$\backslash$}}}%
-{10pt}%
-{}%
+  \titleformat{\section}[hang]{\Large\bfseries}%
+  {\thesection\hspace*{10pt}{\textcolor{gray}{\textbackslash}}}%
+  {10pt}%
+  {}%
 
-\titleformat{\subsection}[hang]{\large\bfseries}%
-{\thesubsection\hspace*{10pt}{\textcolor{gray75}{$\cdot$}}}%
-{10pt}%
-{}%
+  \titleformat{\subsection}[hang]{\large\bfseries}%
+  {\thesubsection\hspace*{10pt}{\textcolor{gray}{\textbullet}}}%
+  {10pt}%
+  {}%
+\else
+  \titleformat{\chapter}[hang]{\Huge\bfseries\filleft}%
+  {\thechapter\hspace*{10pt}{\textcolor{gray75}{$\backslash\!\!\backslash$}}}%
+  {10pt}%
+  {}
+  [\vspace{-1ex}\rule{0.5\textwidth}{0.5pt}\rule{0.5\textwidth}{1pt}]
+
+  \titleformat{\section}[hang]{\Large\bfseries}%
+  {\thesection\hspace*{10pt}{\textcolor{gray75}{$\backslash$}}}%
+  {10pt}%
+  {}%
+
+  \titleformat{\subsection}[hang]{\large\bfseries}%
+  {\thesubsection\hspace*{10pt}{\textcolor{gray75}{$\cdot$}}}%
+  {10pt}%
+  {}%
+\fi
 
 \assignpagestyle{\chapter}{empty}
 
@@ -120,22 +159,31 @@
 % however footmisc now has some sort of conflict with texlive 2026
 %\usepackage[perpage,symbol*]{footmisc}
 
-% footnotes per page using symbols
-\counterwithout{footnote}{chapter} % Fix footnotes starting at 2 on the first page of a chapter.
-\usepackage{perpage}
-\MakePerPage{footnote}
-\makeatletter
-\def\safe@fnsymbol#1{%
-  \ifnum\value{#1}>9 
-    \arabic{#1}%
-  \else
-    \fnsymbol{#1}%
-  \fi
-}
-\renewcommand{\thefootnote}{\safe@fnsymbol{footnote}}
-\makeatother
+\iflatexml
+  % do nothing for savenotes on latexml
+  \newenvironment{savenotes}{%
+    %nothing?
+  }{%
+    %nothing?
+  }
+\else
+  % footnotes per page using symbols
+  \counterwithout{footnote}{chapter} % Fix footnotes starting at 2 on the first page of a chapter.
+  \usepackage{perpage}
+  \MakePerPage{footnote}
+  \makeatletter
+  \def\safe@fnsymbol#1{%
+    \ifnum\value{#1}>9 
+      \arabic{#1}%
+    \else
+      \fnsymbol{#1}%
+    \fi
+  }
+  \renewcommand{\thefootnote}{\safe@fnsymbol{footnote}}
+  \makeatother
 
-\usepackage{footnote}
+  \usepackage{footnote}
+\fi
 
 % Enumitem extra penalties
 \setlist[enumerate]{beginpenalty=100,midpenalty=-5}
@@ -280,6 +328,13 @@
 
 \title{Tasty Bits of Several Complex Variables}
 
+\iflatexml
+  % Subtitle for latexml's own title block (styled in scvstyle.css)
+  \makeatletter
+  \@add@frontmatter{ltx:subtitle}{A Whirlwind Tour of the Subject}
+  \makeatother
+\fi
+
 % Don't include subsections
 \setcounter{tocdepth}{1}
 
@@ -309,12 +364,22 @@
   {.5em}% Space after theorem head 2
   {}% Theorem head spec (can be left empty, meaning "normal")
 
-\newenvironment{exbox}{%
+\iflatexml
+  % latexml ignores a custom \MakeFramed, but knows framed's leftbar
+  % (bar width is set to 1pt in cacustom.css)
+  \newenvironment{exbox}{%
+    \begin{leftbar}%
+  }{%
+    \end{leftbar}%
+  }
+\else
+  \newenvironment{exbox}{%
     \def\FrameCommand{\vrule width 1pt \relax\hspace{10pt}}%
     \MakeFramed{\advance\hsize-\width\FrameRestore}%
-}{%
+  }{%
     \endMakeFramed
-}
+  }
+\fi
 
 \newenvironment{exparts}{%
     \leavevmode\begin{enumerate}[a),noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt]
@@ -326,21 +391,39 @@
 }{%
     \end{enumerate}
 }
-\newenvironment{expartshor}[1]{%
+\iflatexml
+  \newenvironment{expartshor}[1]{%
+    \leavevmode\begin{enumerate}[a),noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt]
+  }{%
+    \end{enumerate}
+  }
+\else
+  \newenvironment{expartshor}[1]{%
     \begingroup%
     \NumTabs{#1}%
     \leavevmode%
     \par%
     \begin{enumerate*}[a),itemjoin={\tab}]
-}{%
+  }{%
     \end{enumerate*}\endgroup\par
-}
+  }
+\fi
 
-\newenvironment{myfig}{%
-\begin{figure}[h!t]
-\noindent\rule{\textwidth}{0.5pt}\vspace{12pt}\par\centering}%
-{\par\noindent\rule{\textwidth}{0.5pt}
-\end{figure}}
+\iflatexml
+  \newenvironment{myfig}{%
+  \begin{figure}[h!t]
+  \noindent
+  \hrulefill
+  \vspace*{12pt}\par\centering}%
+  {\vspace*{12pt}\par\noindent\hrulefill
+  \end{figure}}
+\else
+  \newenvironment{myfig}{%
+  \begin{figure}[h!t]
+  \noindent\rule{\textwidth}{0.5pt}\vspace{12pt}\par\centering}%
+  {\par\noindent\rule{\textwidth}{0.5pt}
+  \end{figure}}
+\fi
 
 % first argument is the figure name (without pdf_t) second argument is alttext
 \iflatexml
@@ -394,35 +477,45 @@
 \ifpdf
   \pdfbookmark{Title Page}{title}
 \fi
-\newlength{\centeroffset}
-\setlength{\centeroffset}{-0.5\oddsidemargin}
-\addtolength{\centeroffset}{0.5\evensidemargin}
-%\addtolength{\textwidth}{-\centeroffset}
-\thispagestyle{empty}
-\vspace*{\stretch{1}}
-\noindent\hspace*{\centeroffset}\makebox[0pt][l]{\begin{minipage}{\textwidth}
-\begin{flushright}
-{\Huge\bfseries \sffamily Tasty Bits of Several Complex Variables }
-\noindent\rule[-1ex]{\textwidth}{5pt}\\[2.5ex]
-\hfill\emph{\Large \sffamily A Whirlwind Tour of the Subject }
-\end{flushright}
-\end{minipage}}
 
-\vspace{\stretch{1}}
-\noindent\hspace*{\centeroffset}\makebox[0pt][l]{\begin{minipage}{\textwidth}
-\begin{flushright}
-{\bfseries
-%by
-Ji{\v r}\'i Lebl\\[3ex]}
-\today
-\\
-(version 4.4)
-\end{flushright}
-\end{minipage}}
+\iflatexml
+  % latexml prints title, subtitle, and author itself (see castyle.css)
+  \begin{flushright}
+  \today
+  \\
+  (version 1.10)
+  \end{flushright}
+\else
+  \newlength{\centeroffset}
+  \setlength{\centeroffset}{-0.5\oddsidemargin}
+  \addtolength{\centeroffset}{0.5\evensidemargin}
+  %\addtolength{\textwidth}{-\centeroffset}
+  \thispagestyle{empty}
+  \vspace*{\stretch{1}}
+  \noindent\hspace*{\centeroffset}\makebox[0pt][l]{\begin{minipage}{\textwidth}
+  \begin{flushright}
+  {\Huge\bfseries \sffamily Tasty Bits of Several Complex Variables }
+  \noindent\rule[-1ex]{\textwidth}{5pt}\\[2.5ex]
+  \hfill\emph{\Large \sffamily A Whirlwind Tour of the Subject }
+  \end{flushright}
+  \end{minipage}}
 
-%\addtolength{\textwidth}{\centeroffset}
+  \vspace{\stretch{1}}
+  \noindent\hspace*{\centeroffset}\makebox[0pt][l]{\begin{minipage}{\textwidth}
+  \begin{flushright}
+  {\bfseries
+  %by
+  Ji{\v r}\'i Lebl\\[3ex]}
+  \today
+  \\
+  (version 4.4)
+  \end{flushright}
+  \end{minipage}}
+
+  %\addtolength{\textwidth}{\centeroffset}
+\fi
+
 \vspace{\stretch{2}}
-
 
 \pagebreak
 
@@ -19832,22 +19925,27 @@ For every $x \in U$, we have $\sum_{\kappa \in K} \varphi_{\kappa}(x) = 1$.
 % that glossaries sets up
 %
 
-\begingroup
-\renewcommand{\pagelistname}{Page}
-\setglossarystyle{long3colheader}
-% correctly set up with cellspace
-\renewenvironment{theglossary}%
-  {\setlength\cellspacetoplimit{4pt}
-   \setlength\cellspacebottomlimit{4pt}
-   \setlength\LTleft{0pt}
-   \setlength\LTright{0pt}
-   \markboth{LIST OF NOTATION}{LIST OF NOTATION}
-   \begin{longtable}{Sl @{\extracolsep{\fill}} Sl @{\extracolsep{\fill}} Sl}}%
-  {\end{longtable}}%
-\cleardoublepage
-\microtypesetup{protrusion=false}
-\printglossary[title=List of Notation]
-\microtypesetup{protrusion=true}
-\endgroup
+\iflatexml
+  \printglossary[title=List of Notation] 
+
+\else
+  \begingroup
+  \renewcommand{\pagelistname}{Page}
+  \setglossarystyle{long3colheader}
+  % correctly set up with cellspace
+  \renewenvironment{theglossary}%
+    {\setlength\cellspacetoplimit{4pt}
+     \setlength\cellspacebottomlimit{4pt}
+     \setlength\LTleft{0pt}
+     \setlength\LTright{0pt}
+     \markboth{LIST OF NOTATION}{LIST OF NOTATION}
+     \begin{longtable}{Sl @{\extracolsep{\fill}} Sl @{\extracolsep{\fill}} Sl}}%
+    {\end{longtable}}%
+  \cleardoublepage
+  \microtypesetup{protrusion=false}
+  \printglossary[title=List of Notation]
+  \microtypesetup{protrusion=true}
+  \endgroup
+\fi
 
 \end{document}

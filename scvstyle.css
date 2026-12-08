@@ -1,0 +1,907 @@
+/* reworking the standard since I need to whack the dark mode which does not
+ * work */
+
+/*======================================================================
+ Core CSS for LaTeXML documents converted to (X)HTML */
+
+/* Generic Page layout */
+.ltx_page_header,
+.ltx_page_footer { font-size:0.8em; }
+.ltx_page_header *[rel~="prev"],
+.ltx_page_footer *[rel~="prev"] { float:left; }
+.ltx_page_header *[rel~="up"],
+.ltx_page_footer *[rel~="up"]   { display:block; text-align:center; }
+.ltx_page_header *[rel~="next"],
+.ltx_page_footer *[rel~="next"] {  float:right; }
+.ltx_page_header li {
+    padding:0.1em 0.2em 0.1em 1em;}
+
+/* Main content */
+.ltx_page_content { clear:both; }
+.ltx_page_header  { border-bottom:1px solid; margin-bottom:5px; }
+.ltx_page_footer  { clear:both; border-top:1px solid; margin-top:5px;  }
+
+.ltx_page_header:after,
+.ltx_page_footer:after,
+.ltx_page_content:after {
+    content:"."; display:block; height:0; clear:both; visibility:hidden; }
+.ltx_page_footer:before {
+    content:"."; display:block; height:0; clear:both; visibility:hidden; }
+
+.ltx_page_logo     { font-size:90%; margin-top: 5px; clear:both; float:right; }
+a.ltx_LaTeXML_logo { text-decoration: none; }
+.ltx_page_logo img { vertical-align:-3px; }
+.ltx_page_navbar .ltx_LaTeXML_logo,
+.ltx_page_logo .ltx_LaTeXML_logo { font-size:110%; }
+/* if shown */
+.ltx_page_navbar li { white-space:nowrap; display:block; overflow:hidden; }
+/* If ref got turned into span, it's "this section"*/
+.ltx_page_navbar li span.ltx_ref { white-space:normal; overflow:visible; }
+
+/* Ought to be easily removable/overridable? */
+.ltx_pagination.ltx_role_newpage { height:2em; }
+/*======================================================================
+  Document Structure; Titles & Frontmatter */
+
+/* undo bold here to remove the browser's native h# styling,
+   at let all other styles override it (with more specific rules)*/
+.ltx_title { font-size:100%; font-weight:normal; }
+
+/* Hack to simulate run-in! put class="ltx_runin" on a title or tag
+   for it to run-into the following text. */
+.ltx_runin { display:inline; }
+.ltx_runin:after { content:" "; }
+.ltx_runin + .ltx_para,
+.ltx_runin + .ltx_para p:first-child,
+.ltx_runin + p:first-child {
+    display:inline; }
+
+.ltx_outdent { margin-left: -2em; }
+
+/* .ltx_chapter_title, etc should be in ltx-article.css etc. */
+.ltx_page_main { margin:0px auto;
+    padding:1em 3em 1em 2em;
+    padding:min(1em,1.5%) min(3em,4.5%) min(1em,1.5%) min(2em, 3%); }
+.ltx_tocentry  { list-style-type:none; }
+
+/* support for common author block layouts.*/
+/* Default (or w/ class ltx_authors_1line) to get authors in single line
+   with pop-up affiliation, etc. */
+.ltx_creator,
+.ltx_author_before,
+.ltx_author_after { display:inline;}
+.ltx_author_notes { display:inline-block; }
+/* latexml-oxide local delta (OXIDIZED_DESIGN_DIVERGENCES #1069, DG 2026-11-17): a hover handle is no footnote mark,
+   so it draws none of their glyphs; the page carries the marks the PDF prints (Perl: "*", which read as a second mark
+   beside a printed one, 2606.00446's "Park**"). */
+.ltx_author_notes:before {
+    content:"\24D8"; color:blue;
+    font-size:80%; vertical-align:super; }
+.ltx_author_notes .ltx_author_notes_content {
+    visibility:hidden; opacity:0; transition: opacity 0.3s;
+    position:absolute; z-index:10; }
+.ltx_author_notes:hover .ltx_author_notes_content {
+    visibility:visible; opacity:1;
+    background:white; text-align:left;
+    border: 1px solid black; border-radius: 0 5px 5px 5px; box-shadow: 5px 5px 10px gray;
+    padding:0.3rem; font-size:1rem; }
+.ltx_author_notes:hover .ltx_author_notes_content .ltx_contact {
+    display:block; }
+
+/* add class=ltx_authors_multiline to get authors & affliations on separate lines*/
+.ltx_authors_multiline .ltx_creator,
+.ltx_authors_multiline .ltx_author_before,
+.ltx_authors_multiline .ltx_author_after,
+.ltx_authors_multiline .ltx_author_notes,
+.ltx_authors_multiline .ltx_author_notes .ltx_contact {
+    display:block; }
+.ltx_authors_multiline .ltx_author_notes:before {
+    content:""; }
+.ltx_authors_multiline .ltx_author_notes .ltx_author_notes_content {
+    visibility:visible; opacity:1; position:static; z-index:0; }
+.ltx_authors_multiline .ltx_author_notes:hover .ltx_author_notes_content {
+    position:static; padding:0;
+    border:none; border-radius:0; box-shadow:none; text-align:center; }
+.ltx_authors_multiline .ltx_contact_name {
+    display:none; }
+/* latexml-oxide local delta (issue #783, OXIDIZED_DESIGN_DIVERGENCES #1051): a contact the author block prints on a
+   line under the name has class ltx_author_line; an author whose contacts are all such lines or notes shows the lines
+   under the name, as the PDF does, not behind the starred pop-up; a note keeps the star, shown on hover. */
+.ltx_document:not(.ltx_authors_multiline) .ltx_creator:has(.ltx_author_line):not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))) {
+    display:inline-block; vertical-align:top; text-align:center; margin:0 1em; }
+.ltx_document:not(.ltx_authors_multiline) .ltx_author_notes:not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))):has(.ltx_author_line) {
+    display:inline; }
+.ltx_document:not(.ltx_authors_multiline) .ltx_author_notes:not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))):has(.ltx_author_line) .ltx_author_line {
+    display:block; }
+.ltx_document:not(.ltx_authors_multiline) .ltx_author_notes:not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))):has(.ltx_author_line):not(:has(.ltx_role_note, .ltx_role_thanks)):before {
+    content:none; }
+.ltx_document:not(.ltx_authors_multiline) .ltx_author_notes:not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))):has(.ltx_author_line) .ltx_author_notes_content,
+.ltx_document:not(.ltx_authors_multiline) .ltx_author_notes:not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))):has(.ltx_author_line):hover .ltx_author_notes_content {
+    visibility:visible; opacity:1; position:static; padding:0; background:none; border:none;
+    border-radius:0; box-shadow:none; font-size:inherit; text-align:inherit; }
+.ltx_document:not(.ltx_authors_multiline) .ltx_author_notes:not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))):has(.ltx_author_line) .ltx_contact:not(.ltx_author_line) {
+    display:none; }
+/* on hover each note joins the card's flow, so two notes, or a note and the lines, never cover one another;
+   inline-size containment keeps the card's width, so the star stays under the pointer */
+.ltx_document:not(.ltx_authors_multiline) .ltx_author_notes:not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))):has(.ltx_author_line):hover .ltx_contact:not(.ltx_author_line) {
+    display:block; position:static; contain:inline-size; overflow-wrap:anywhere; margin:0.2em 0;
+    background:white; text-align:left;
+    border: 1px solid black; border-radius: 0 5px 5px 5px; box-shadow: 5px 5px 10px gray;
+    padding:0.3rem; font-size:1rem; }
+.ltx_document:not(.ltx_authors_multiline) .ltx_author_notes:not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))):has(.ltx_author_line) .ltx_author_line .ltx_contact_name { display:none; }
+
+/* (the title notes' handle too, #1069; Perl: "†", 2605.10496's title † beside a printed †) */
+.ltx_pubnotes:before {
+    content:"\24D8"; color:blue;
+    font-size:80%; vertical-align:super; }
+.ltx_pubnotes        { display:inline-block; }
+.ltx_pubnotes .ltx_pubnotes_content {
+    visibility:hidden; opacity:0; transition: opacity 0.3s;
+    position:absolute; z-index:10; }
+.ltx_pubnotes:hover .ltx_pubnotes_content {
+    visibility:visible; opacity:1;
+    background:white; text-align:left;
+    border: 1px solid black; border-radius: 0 5px 5px 5px; box-shadow: 5px 5px 10px gray;
+    padding:0.3rem; font-size:1rem; }
+.ltx_pubnotes:hover .ltx_pubnotes_content .ltx_pubnote{
+    display:block; }
+
+.ltx_note_name,
+.ltx_contact_name {
+    font-style:italic; }
+/* a letter's sender and addressee (g-brief, OXIDIZED_DESIGN_DIVERGENCES #412; witnesses g-brief/beispiel2,
+   cv/ApplicationLetter): the name, each contact block and its label on lines of their own */
+.ltx_creator.ltx_role_sender,
+.ltx_creator.ltx_role_addressee,
+.ltx_role_sender .ltx_personname,
+.ltx_role_sender .ltx_contact,
+.ltx_role_addressee .ltx_contact,
+.ltx_role_sender .ltx_contact_name,
+.ltx_role_addressee .ltx_contact_name { display:block; }
+/*======================================================================
+  Para level */
+.ltx_float {
+    margin: 1ex clamp(1em, 4.5%, 3em) 1ex clamp(1em, 4.5%, 3em); }
+
+/* Multiple subfigures via flexbox */
+.ltx_flex_figure {
+  display: flex;
+  flex-flow: row wrap;
+  width: auto;
+  max-width: 60rem;
+  position: relative;
+  justify-content: center;
+  align-items: baseline;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.ltx_flex_size_1,
+.ltx_flex_size_1 .ltx_tabular,
+.ltx_flex_size_1 .ltx_graphics {
+  max-width:60rem;
+}
+.ltx_flex_size_2,
+.ltx_flex_size_2 .ltx_tabular,
+.ltx_flex_size_2 .ltx_graphics {
+  max-width: calc(0.44*60rem);
+}
+.ltx_flex_size_3,
+.ltx_flex_size_3 .ltx_tabular,
+.ltx_flex_size_3 .ltx_graphics {
+  max-width: calc(0.30*60rem);
+}
+.ltx_flex_size_4,
+.ltx_flex_size_4 .ltx_tabular,
+.ltx_flex_size_4 .ltx_graphics {
+  max-width: calc(0.24*60rem);
+}
+/*Default: More than 4 items, tricky.
+  quite often intended to auto-reflow... */
+.ltx_flex_size_many,
+.ltx_flex_size_many .ltx_tabular,
+.ltx_flex_size_many .ltx_graphics {
+  max-width: calc(0.24*60rem);
+}
+/* brucemiller/LaTeXML#2392: the flex_size caps above change an image's width but
+   not its height, distorting the aspect ratio (a square figure becomes a vertical
+   ellipsoid). Each ltx:graphics now carries an explicit `aspect-ratio` (emitted in
+   post-processing from the requested width/height); freeing the height lets that
+   ratio govern, so the capped width scales the height with it. */
+.ltx_flex_figure .ltx_graphics { height: auto; }
+
+/* flex row breaks */
+.ltx_flex_figure .ltx_flex_break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+/* layout preference */
+.ltx_flex_figure .ltx_subgraphics,
+.ltx_flex_figure .ltx_subfigure,
+.ltx_flex_figure .ltx_subfloat,
+.ltx_flex_figure .ltx_subtable {
+  flex: 1 1 0px;
+  margin: 0.1rem;
+}
+.ltx_subgraphics, .ltx_subfigure, .ltx_subtable, .ltx_subfloat {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.ltx_subgraphics > .ltx_figure,
+.ltx_subfigure > .ltx_figure,
+.ltx_subtable > .ltx_figure,
+.ltx_subfloat > .ltx_figure {
+  margin:0em;
+}
+
+/* theorems, figure, tables, floats captions.. */
+/*======================================================================
+ Blocks, Lists, Floats */
+.ltx_p,
+.ltx_quote,
+.ltx_block,
+.ltx_logical-block,
+.ltx_para {
+    display: block; }
+
+/* alignment within blocks */
+.ltx_align_left     { text-align:left; }
+.ltx_align_right    { text-align:right; }
+.ltx_align_center   { text-align:center; }
+.ltx_align_justify  { text-align:justify; }
+.ltx_align_justified { text-align:justify; }
+.ltx_align_top      { vertical-align:top; }
+.ltx_align_bottom   { vertical-align:bottom; }
+.ltx_align_middle   { vertical-align:middle; }
+.ltx_align_baseline { vertical-align:baseline; }
+
+.ltx_align_floatleft  { float:left; }
+.ltx_align_floatright { float:right; }
+
+.ltx_td.ltx_align_left,   .ltx_th.ltx_align_left,   .ltx_eqn_cell.ltx_align_left,
+.ltx_td.ltx_align_right,  .ltx_th.ltx_align_right,  .ltx_eqn_cell.ltx_align_right,
+.ltx_td.ltx_align_center, .ltx_th.ltx_align_center, .ltx_eqn_cell.ltx_align_center { white-space:nowrap; }
+/* #527: a display equation `\[…\]` (and fleqn/constraint variants) puts its
+   content in an `ltx_eqn_cell` with an alignment class but NO `ltx_td`, so it
+   was missing the nowrap above. Between the two 50%-width centering pad cells of
+   the width:100% `ltx_eqn_table`, a `\text{…}`-only display (`ltx_markedasmath`,
+   which unlike real math is wrappable) then collapsed to one word per line.
+   Give the equation cell the same nowrap-with-`ltx_wrap`-optout as a table cell. */
+.ltx_td.ltx_align_left.ltx_wrap,   .ltx_th.ltx_align_left.ltx_wrap,   .ltx_eqn_cell.ltx_align_left.ltx_wrap,
+.ltx_td.ltx_align_right.ltx_wrap,  .ltx_th.ltx_align_right.ltx_wrap,  .ltx_eqn_cell.ltx_align_right.ltx_wrap,
+.ltx_td.ltx_align_center.ltx_wrap, .ltx_th.ltx_align_center.ltx_wrap, .ltx_eqn_cell.ltx_align_center.ltx_wrap,
+.ltx_td.ltx_align_justify,  .ltx_th.ltx_align_justify { white-space:normal; }
+
+.ltx_tabular .ltx_tabular { width:100%; }
+.ltx_inline-block,
+.ltx_inline-logical-block { display:inline-block; text-indent:0px; }
+
+/* tabbing is always a standalone paragraph-level construct */
+.ltx_tabular.ltx_tabbing {
+  display: table; }
+
+/* avoid padding when aligning adjacent columns, e.g. for split decimals */
+.ltx_norightpad { padding-right:0!important; }
+.ltx_noleftpad  { padding-left:0!important; }
+.ltx_nopad      { padding:0!important; }
+
+/* equations in non-aligned mode (not normally used) */
+.ltx_eqn_div { display:block; width:95%; text-align:center; }
+
+/* equations in aligned mode (aligning tags, etc as well as equations) */
+.ltx_eqn_table { display:table; width:100%; border-collapse:collapse; }
+.ltx_eqn_row   { display:table-row; }
+.ltx_eqn_cell  { display:table-cell; width:auto; }
+
+/* Padding between column pairs in ams align
+   (latexml-oxide local delta, issue #972: keyed on classes, not on table/tr/td, so the span form of a display in a
+   p{} cell or \parbox keeps it) */
+.ltx_eqn_align .ltx_equation > .ltx_align_left + .ltx_align_right,
+.ltx_eqn_align .ltx_equation > .ltx_align_left + .ltx_align_center,
+.ltx_eqn_align .ltx_equation > .ltx_align_center + .ltx_align_right,
+.ltx_eqn_align .ltx_equation > .ltx_align_center + .ltx_align_center  { padding-left:3em; }
+.ltx_eqn_eqnarray .ltx_eqn_lefteqn + .ltx_eqn_row > .ltx_align_right { min-width:2em; }
+
+/* Native-MathML alignment cells. An `aligned`/`align`/`gather`/`split` that is
+   NESTED in another math environment renders as ONE `<math>` with an `<mtable>`
+   (not the HTML `ltx_eqn_table` above), for which LaTeXML sets
+   `columnspacing="0pt"` — the relation operator supplies the inter-column gap.
+   Browsers still add a default 0.4em horizontal padding to every `<mtd>`, which
+   double-spaces the relation, e.g. `y(x) = …` came out with ~3x the intended
+   space (issue #755, reporter nasser1). Reset it. Keyed on the tight
+   `columnspacing="0pt"` table so matrices/arrays (bare `<mtd>`, non-zero
+   `columnspacing` — which some browsers under-honor, leaning on this padding for
+   column separation) are left untouched. */
+math mtable[columnspacing="0pt"] mtd { padding-left:0; padding-right:0; }
+/* MathML Core dropped `columnalign`, and Chrome sets a `columnalign="right"` cell flush left, so
+   an aligned left column did not meet its relation (issues #809, #755). */
+math mtd[columnalign="right"] { justify-items:end; }
+math mtd[columnalign="left"]  { justify-items:start; }
+
+.ltx_eqn_eqno { max-width:0em; overflow:visible; white-space: nowrap; }
+.ltx_eqn_eqno.ltx_align_right .ltx_tag { float:right; }
+/* latexml-oxide local delta (issue #810): the max-width:0 tag column above lets a long formula run under
+   its tag; the tag gets its own column, so the formula never reaches it. */
+.ltx_eqn_eqno { max-width:none; }
+
+.ltx_eqn_center_padleft,
+.ltx_eqn_center_padright { width:50%; min-width:2em;}
+.ltx_eqn_left_padleft,
+.ltx_eqn_right_padright { min-width:2em; }
+.ltx_eqn_left_padright,
+.ltx_eqn_right_padleft  { width:100%; }
+/* latexml-oxide local delta (issue #810): a one-row centred equation is a grid `minmax(2em,1fr) auto 1fr` (`minmax(0,1fr)` in a minipage or
+   table cell), the tag laid over the pad on its side, as TeX centres a display in the full line and moves it only as far as its number needs
+   (tex.web §1202; the quad is the padding). The other pad's 100vw width keeps the shrink-to-fit width of the old
+   50% table columns; a multi-row table keeps the tag column above. */
+.ltx_equation.ltx_eqn_table > :has(> .ltx_eqn_row:only-child > .ltx_eqn_center_padleft) { display:block; }
+.ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child:has(> .ltx_eqn_center_padleft) {
+  display:grid; grid-template-columns:minmax(2em,1fr) auto 1fr; align-items:center; }
+.ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child:has(> .ltx_eqn_eqno.ltx_align_left) {
+  grid-template-columns:1fr auto minmax(2em,1fr); }
+.ltx_inline-block .ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child:has(> .ltx_eqn_center_padleft),
+.ltx_td .ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child:has(> .ltx_eqn_center_padleft) {
+  grid-template-columns:minmax(0,1fr) auto 1fr; }
+.ltx_inline-block .ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child:has(> .ltx_eqn_eqno.ltx_align_left),
+.ltx_td .ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child:has(> .ltx_eqn_eqno.ltx_align_left) {
+  grid-template-columns:1fr auto minmax(0,1fr); }
+.ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child > .ltx_eqn_center_padleft { grid-area:1/1; }
+.ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child > .ltx_eqn_center_padleft + .ltx_eqn_cell { grid-area:1/2; }
+.ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child > .ltx_eqn_center_padright { grid-area:1/3; }
+.ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child > .ltx_eqn_center_padleft:first-child,
+.ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child > .ltx_eqn_eqno.ltx_align_left ~ .ltx_eqn_center_padright {
+  width:100vw; max-width:100%; box-sizing:border-box; }
+.ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child > .ltx_eqn_eqno.ltx_align_right {
+  grid-area:1/3; justify-self:end; padding-left:1em; }
+.ltx_equation.ltx_eqn_table > * > .ltx_eqn_row:only-child > .ltx_eqn_eqno.ltx_align_left {
+  grid-area:1/1; justify-self:start; padding-right:1em; }
+
+/* Various lists */
+.ltx_itemize,
+.ltx_enumerate,
+.ltx_description {
+    display:block; }
+.ltx_itemize .ltx_item,
+.ltx_enumerate .ltx_item {
+    display: list-item; white-space:nowrap; }
+
+/* Position the tag to look like a normal item bullet. */
+li.ltx_item > .ltx_tag {
+    display:inline-block; margin-left:-1.5em; min-width:1.5em;
+    text-align:right; }
+.ltx_item .ltx_tag + .ltx_para {
+    display:inline-block; vertical-align:top;}
+.ltx_item .ltx_tag + .ltx_para .ltx_p  {
+    display:inline; }
+.ltx_item > .ltx_para > .ltx_p:first-child {
+    text-indent:0em; }
+
+.ltx_item > .ltx_para > .ltx_p { margin-top:0em; margin-bottom:0em; }
+/* A \trivlist: latex.ltx sets \leftmargin and \labelwidth to 0, so it indents nothing at any
+   depth; its label sits at the margin, its first paragraph beside it. */
+ul.ltx_trivlist { padding-left:0; margin-left:0; }
+ul.ltx_trivlist > li.ltx_item > .ltx_tag { margin-left:0; min-width:0; text-align:left; margin-right:0.5em; }
+ul.ltx_trivlist > li.ltx_item > .ltx_tag:empty { display:none; }
+dd.ltx_item { margin-bottom:0.5em; }
+
+/* NOTE: Need to try harder to get runin appearance? */
+dl.ltx_description dt { margin-right:0.5em; float:left;
+                        font-weight:bold; font-size:95%; }
+dl.ltx_description dd { margin-left:5em; }
+dl.ltx_description dl.ltx_description dd { margin-left:3em; }
+
+/* Theorems */
+.ltx_theorem  {margin:1em 0em 1em 0em; }
+.ltx_title_theorem { font-size:100%; }
+
+/* Bibliographies */
+.ltx_bibliography dt { margin-right:0.5em; float:left; }
+.ltx_bibliography dd { margin-left: clamp(1em, 4.5%, 3em); }
+/*.ltx_biblist { list-style-type:none; }*/
+.ltx_bibitem { list-style-type:none; }
+.ltx_bibitem .ltx_tag { font-weight:bold; margin-left:-2em; width:3em; }
+/*.bibitem-tag + div { display:inline; }*/
+.ltx_bib_title { font-style:italic; }
+.ltx_bib_article .bib-title { font-style:normal !important; }
+.ltx_bib_journal  { font-style:italic; }
+.ltx_bib_volume { font-weight:bold; }
+
+/* Indices */
+.ltx_indexlist li { list-style-type:none;  }
+.ltx_indexlist { margin-left:1em; padding-left:1em;}
+/* Glossary sub-entries (makeglossaries' \subglossentry levels) */
+.ltx_glossarylist dt.ltx_glossary_level_1,
+.ltx_glossarylist dt.ltx_glossary_level_1 + dd { padding-left:1.5em; }
+.ltx_glossarylist dt.ltx_glossary_level_2,
+.ltx_glossarylist dt.ltx_glossary_level_2 + dd { padding-left:3em; }
+
+/* Listings */
+.ltx_listing {
+    display:block;
+    margin: 1ex 3em 1ex 0em;
+    overflow-x:auto;
+    text-align: left; }
+/* An auto-height listing never overflows vertically, but the CSS Overflow spec
+   promotes overflow-y:visible -> auto whenever overflow-x scrolls, which paints a
+   phantom vertical scrollbar (algorithm2e listings, witness 2002.09766). Pin it
+   hidden. lstlisting is exempt (its framed box may scroll on purpose). Mirrors the
+   ar5iv.css fix. */
+.ltx_listing:not(.ltx_lstlisting) { overflow-y:hidden; }
+.ltx_float .ltx_listing {
+    margin: 0; }
+/* A full-line leader-fill separator (\hbox to \hsize{\dashfill\hfil}) is a width:100%
+   inline-block wrapping an .ltx_leader; the engine marks it .ltx_leaderfill. Two of them
+   flank a centered label on ONE nowrap listingline; as inline-blocks they lay side-by-side
+   and sum to >200% width, overflowing the listing (witness 1510.02728). Make each own its
+   line so they stack like the pdflatex golden. OXIDIZED_DESIGN #152. */
+.ltx_inline-block.ltx_leaderfill { display:block; }
+.ltx_listingline { white-space:nowrap; min-height:1em; }
+.ltx_lst_space { white-space: pre; }
+.ltx_lst_numbers_left .ltx_listingline .ltx_tag {
+    user-select: none;
+    background-color:transparent;
+    margin-left:-3em; width:2.5em;
+    position:absolute;
+    text-align:right; }
+.ltx_lst_numbers_right .ltx_listingline .ltx_tag {
+    user-select: none;
+    background-color:transparent;
+    width:2.5em;
+    position:absolute; right:3em;
+    text-align:right; }
+/*
+    position:absolute; left:0em;
+    max-width:0em; text-align:right; }
+*/
+.ltx_parbox {
+    text-indent:0em !important;
+    display: inline-block; }
+
+/* NOTE that it is CRITICAL to put position:relative outside & absolute inside!!
+   I wish I understood why!
+   Outer box establishes resulting size, neutralizes any outer positioning, etc;
+   inner establishes position of stuff to be rotated */
+.ltx_transformed_outer {
+    position:relative; bottom:0pt;left:0pt;
+    overflow:visible; }
+.ltx_transformed_inner {
+    display:block;
+    position:absolute;bottom:0pt;left:0pt; }
+.ltx_inline-block > .ltx_para > .ltx_p:first-child,
+.ltx_logical-block > .ltx_para > .ltx_p:first-child,
+.ltx_inline-logical-block > .ltx_para > .ltx_p:first-child {
+    text-indent:0em; }
+.ltx_transformed_inner > .ltx_p {text-indent:0em; margin:0; padding:0; }
+
+/* If simulating a table (html5), try to get rowspan to work...sorta? */
+span.ltx_tabular { position:relative; }
+span.ltx_rowspan { position:absolute; top:0; bottom:0; }
+
+/* by default, p doesn't indent */
+.ltx_p { text-indent:0em; white-space:normal; }
+/* explicit control of indentation (on ltx_para) */
+.ltx_indent > .ltx_p:first-child { text-indent:2em!important; }
+.ltx_noindent > .ltx_p:first-child { text-indent:0em!important; }
+
+/*======================================================================
+  Columns */
+.ltx_page_columns {
+    display: flex; }
+.ltx_page_column1,
+.ltx_page_column2 {
+    flex:100%;
+    margin: 0 20px;
+ }
+@media screen and (max-width: 60em){
+  .ltx_page_columns {
+     flex-direction: column; }
+  .ltx_page_column1 > ul,
+  .ltx_page_column1 > ol,
+  .ltx_page_column1 > dl {
+     margin-bottom: 0; }
+  .ltx_page_column2 > ul,
+  .ltx_page_column2 > ol,
+  .ltx_page_column2 > dl {
+     margin-top: 0; }
+}
+
+/*======================================================================
+ Borders and such */
+.ltx_tabular { display:inline-table; border-collapse:collapse; }
+.ltx_tabular.ltx_centering { display:table; }
+.ltx_thead,
+.ltx_tfoot,
+.ltx_tbody   { display:table-row-group; }
+.ltx_tr      { display:table-row; }
+.ltx_td,
+.ltx_th      { display:table-cell; }
+
+.ltx_tabular .ltx_td,
+.ltx_tabular .ltx_th { padding:0.1em 0.5em; }
+.ltx_tabular .ltx_td.ltx_nopad_l,
+.ltx_tabular .ltx_th.ltx_nopad_l { padding-left:0; }
+.ltx_tabular .ltx_td.ltx_nopad_r,
+.ltx_tabular .ltx_th.ltx_nopad_r { padding-right:0; }
+
+/* min-height does NOT apply to tr! */
+.ltx_tabular .ltx_tr td:first-child::after,
+.ltx_tabular .ltx_tr th:first-child::after {
+   content: "";
+   display: inline-block;
+   vertical-align: top;
+   min-height: 1em;
+}
+
+
+/* regular lines */
+.ltx_border_t  { border-top:1px solid black; }
+.ltx_border_r  { border-right:1px solid black; }
+.ltx_border_b  { border-bottom:1px solid black; }
+.ltx_border_l  { border-left:1px solid black; }
+/* double lines */
+.ltx_border_tt { border-top:3px double black; }
+.ltx_border_rr { border-right:3px double black; }
+.ltx_border_bb { border-bottom:3px double black; }
+.ltx_border_ll { border-left:3px double black; }
+/* Light lines */
+.ltx_border_T  { border-top:1px solid gray; }
+.ltx_border_R  { border-right:1px solid gray; }
+.ltx_border_B  { border-bottom:1px solid gray; }
+.ltx_border_L  { border-left:1px solid gray; }
+/* Framing */
+span.ltx_framed       { display:inline-block; text-indent:0; } /* avoid padding/margin collapse */
+.ltx_framed_rectangle { border-style:solid; border-width:1px; }
+.ltx_framed_top       { border-top-style:solid; border-top-width:1px; }
+.ltx_framed_left      { border-left-style:solid; border-left-width:1px; }
+.ltx_framed_right     { border-right-style:solid; border-right-width:1px; }
+.ltx_framed_bottom,
+.ltx_framed_underline { border-bottom-style:solid; border-bottom-width:1px; }
+.ltx_framed_topbottom { border-top-style:solid; border-top-width:1px;
+                        border-bottom-style:solid; border-bottom-width:1px; }
+.ltx_framed_leftright { border-left-style:solid; border-left-width:1px;
+                        border-right-style:solid; border-right-width:1px; }
+
+.ltx_rule { vertical-align: bottom; height: 0.4pt; width: 0.4pt; }
+
+.ltx_underline { text-decoration: underline; }
+.ltx_overline  { text-decoration: overline; }
+
+/*======================================================================
+ Misc */
+/* .ltx_verbatim*/
+.ltx_verbatim { text-align:left; white-space:nowrap; }
+/*======================================================================
+ Meta stuff, footnotes */
+.ltx_note_content { display:none; }
+/*right:5%;  */
+.ltx_note_content {
+     max-width: 70%; font-size:90%; left:15%;
+     text-align:left;
+     background-color: white;
+     padding: 0.5em 1em 0.5em 1.5em;
+     border: 1px solid black; border-radius: 0 5px 5px 5px; box-shadow: 5px 5px 10px gray; }
+.ltx_note_mark    { color:blue; }
+.ltx_note_type    { font-weight: bold; }
+.ltx_note { display:inline-block; text-indent:0; } /* So we establish containing block */
+.ltx_note_content .ltx_note_mark { position:absolute; left:0.2em; top:-0.1em; }
+.ltx_note:hover .ltx_note_content,
+.ltx_note .ltx_note_content:hover {
+   display:block; position:absolute; z-index:10; }
+.ltx_note.ltx_marginpar_left { display:none; }
+
+.ltx_ERROR        { color:red; }
+.ltx_rdf          { display:none; }
+.ltx_missing      { color:red;}
+.ltx_nounicode    { color:red; }
+.ltx_nodisplay    { display:none; }
+/*======================================================================
+ SVG (pgf/tikz & xy) basics
+ */
+/* Heuristically adjust for content uncentered within line-box */
+foreignObject {
+    translate: 0 0.1em;
+    --ltx-fo-width: 100%; }
+/* Use flex to vertically center foreignObject,
+   to accommodate potentially tall line-box */
+.ltx_foreignobject_container {
+    display:flex;
+    align-items:center;
+    height:100%;
+    width:var(--ltx-fo-width);
+}
+/* Also horizontally for single math, since Chrome adds a lot of left/right spacing. */
+.ltx_foreignobject_container:has( > .ltx_foreignobject_content > math:only-child) {
+    justify-content:center;
+}
+/* If multiple children, give more space to avoid unexpected line breaks
+   due to font differences. */
+.ltx_foreignobject_container:has( > .ltx_foreignobject_content > :not(:only-child)) {
+    width:calc(1.1 * var(--ltx-fo-width));
+}
+/* latexml-oxide local delta (not in vanilla LaTeXML.css): a minipage in the
+   content = a measured box's upper part (tcolorbox et al. wrap box content in
+   \minipage; picture labels never do). TeX fills such boxes from the top, so any
+   estimator slack must fall BELOW the text; centering splits it into a fake empty
+   band above (arXiv 2605.02240). */
+.ltx_foreignobject_container:has( > .ltx_foreignobject_content > .ltx_minipage) {
+    align-items:start;
+}
+/* latexml-oxide local delta (not in vanilla LaTeXML.css; issue #473): TeX puts
+   \abovedisplayskip/\belowdisplayskip glue (~1em of the body font) around
+   displayed math, but vanilla's display containers carry no margin, so two
+   adjacent displays render touching. 1em collapses with the UA's 1em <p>
+   margins through the ltx_para wrappers, keeping text<->display and
+   display<->display gaps uniform (no doubling next to text). */
+.ltx_eqn_table, .ltx_eqn_div { margin-top:1em; margin-bottom:1em; }
+/* latexml-oxide local delta (not in vanilla LaTeXML.css; OXIDIZED_DESIGN_DIVERGENCES #1050): the glue a \bigskip,
+   \medskip or \vspace puts between two paragraphs is --ltx-skip-before on the second; it adds to the 1em paragraph
+   gap (the <p> margins collapse with this one). */
+.ltx_para[style*="--ltx-skip-before:"] { margin-top:calc(1em + var(--ltx-skip-before)); }
+/* An item's paragraphs have no margin of their own (above), so there the skip is the whole gap. */
+.ltx_item > .ltx_para[style*="--ltx-skip-before:"] { margin-top:var(--ltx-skip-before); }
+/* latexml-oxide local delta (issue #475): MathJax gives its display container a 1em block margin (v3/v4
+   `mjx-container[display]`, v2 `.MathJax_Display`), which inside an equation cell cannot collapse with the skip
+   above, so consecutive displays sat about three times as far apart; the table supplies the skip. */
+.ltx_eqn_table .ltx_eqn_cell > mjx-container[display="true"],
+.ltx_eqn_table .ltx_eqn_cell > .MathJax_Display { margin-top:0; margin-bottom:0; }
+/* latexml-oxide local delta (not in vanilla LaTeXML.css; issue #533): display math is a `display:table` that escaped
+   a box (`p{}` cell, \parbox, minipage: .ltx_inline-block; a cell: .ltx_td), as `overflow` is ignored on a table; it is
+   a block within the box. Witness: the issue #533 longtable `p{}` cell, `\[\begin{aligned}…\]` in enumerate items. */
+.ltx_inline-block .ltx_eqn_table,
+.ltx_td .ltx_eqn_table { display:block; max-width:100%; }
+/* No scroll box (#972): MathML text boxes reach past their ink (w3c/mathml-core#349), so it drew phantom vertical
+   scrollbars. The box grows to fit its display, the centring pads giving way, a \parbox table float too (2001.00529:
+   else its centred table runs off the page's left edge); a note scrolls a too-wide display. Witnesses 1805.09247,
+   2001.11999, 1805.00336, 2001.03096, 2001.04829. */
+:is(.ltx_inline-block, .ltx_inline-logical-block, .ltx_minipage, .ltx_parbox):has(.ltx_eqn_table) {
+  min-width:min-content; }
+:is(.ltx_inline-block, .ltx_inline-logical-block, .ltx_minipage, .ltx_parbox, .ltx_td) :is(.ltx_eqn_center_padleft, .ltx_eqn_center_padright) {
+  min-width:0; }
+.ltx_note_content:has(.ltx_eqn_table) { overflow-x:auto; }
+/* latexml-oxide local delta (issue #972): in an inline context (a p{} cell, \parbox, minipage, note) the XSLT writes a
+   display's table as spans, each tbody a classless span. As an inline box it gave every row an anonymous table of its
+   own, so an aligned display's rows ran side by side, their columns apart; they are row groups. A tabular's cell
+   padding also reached the display's cells (`ltx_td` too) and widened the gap at each `&`. */
+span.ltx_eqn_table > span:not([class]) { display:table-row-group; }
+/* The span form is always the block above: a note or a minipage (`ltx_inline-logical-block`) is neither
+   `ltx_inline-block` nor `ltx_td`, and as a CSS table it put an \intertext row in its first column (Firefox: a
+   footnote's wrapped, 44 px against 23 for one line; a minipage's at 375 px, 48 against 25). */
+span.ltx_eqn_table { display:block; max-width:100%; }
+.ltx_tabular .ltx_eqn_cell { padding:0; }
+/* The span cells get the UA's 1px <td> padding: Chrome sizes a block <math> to its ink, so rows sharing the table
+   without it touched (a gather* row pitch 11 px, 13 outside). CSS tables ignore colspan, so a row of one spanning
+   cell (\intertext, a constraint) is a block across the display (splitting its column grid), not a cell of the first
+   column. OXIDIZED_DESIGN_DIVERGENCES #1135. */
+span.ltx_eqn_table .ltx_eqn_cell { padding:1px; }
+span.ltx_eqn_table > span:not([class]):has(> .ltx_eqn_row > .ltx_eqn_cell[colspan]:only-child),
+span.ltx_eqn_table > span:not([class]) > .ltx_eqn_row:has(> .ltx_eqn_cell[colspan]:only-child),
+span.ltx_eqn_table > span:not([class]) > .ltx_eqn_row > .ltx_eqn_cell[colspan]:only-child { display:block; }
+/* latexml-oxide local delta (not in vanilla LaTeXML.css; issue #431): vanilla's
+   `.ltx_verbatim { white-space:nowrap }` (kept above) overrides the UA `pre`
+   rule, so a plain {verbatim} <pre> collapses to ONE line, and fancyvrb's
+   per-line spans lose their leading indentation and runs of spaces. `pre`
+   keeps nowrap's no-wrapping and preserves them all. Inline \verb (a <code>)
+   keeps its spaces but wraps, so a long one cannot widen a narrow page; in a
+   table cell it stays unwrapped, as the cell is. In an fvextra `breaklines`
+   line's \parbox, `pre` would render the markup's newlines as blank lines: the
+   box is `normal`, its paragraph's text `pre-wrap` (wraps, keeps the spaces). */
+.ltx_verbatim { white-space:pre; }
+code.ltx_verbatim { white-space:pre-wrap; overflow-wrap:break-word; }
+.ltx_td code.ltx_verbatim, .ltx_th code.ltx_verbatim { white-space:pre; }
+.ltx_verbatim .ltx_parbox { white-space:normal; }
+.ltx_verbatim .ltx_parbox .ltx_p { white-space:pre-wrap; }
+/* fancyvrb typesets each source line as a width-limited box — a span with
+   ltx_text + ltx_verbatim + ltx_inline-block (\FancyVerbFormatLine binding
+   hack) — and inline-blocks flow side-by-side in a wide window. One source
+   line per row; blank source lines keep a line's height; the enclosing
+   paragraph's text-indent must not shift lines. Only fancyvrb lines carry
+   ltx_verbatim on an inline-block text span — inline \verb is a <code>
+   without ltx_inline-block, so it is untouched. A line, and the box fvextra's
+   xleftmargin/xrightmargin wrap it in (arXiv 2605.01024), is capped at its
+   container so a narrow viewport is not widened by its width. That box is a flex
+   row, as TeX's \hbox{\kern\leftmargin\hbox to\linewidth{<line>}} is: its margin
+   (U+2003 text) stays beside the line, not on a line box of its own (a blank row
+   under every line, issue 853), and the line shrinks to the rest (#702). */
+.ltx_text.ltx_verbatim.ltx_inline-block { display:block; text-indent:0; min-height:1lh; max-width:100%; }
+.ltx_text.ltx_inline-block:has(> .ltx_text.ltx_verbatim.ltx_inline-block) { display:flex; text-indent:0; max-width:100%; }
+.ltx_text.ltx_inline-block > .ltx_text.ltx_verbatim.ltx_inline-block { min-width:0; }
+/* latexml-oxide local delta (not in vanilla LaTeXML.css; issue #525): a
+   fancyvrb `frame=single` box (emitted by fancyvrb_sty.rs as an
+   ltx_framed_rectangle carrying this class) spans the print \linewidth
+   (~460px). Being a shrink-to-fit inline-block of non-wrapping verbatim lines,
+   on a phone viewport it would push its right border off-screen and scroll the
+   whole page. Cap it at the viewport and scroll over-long lines WITHIN the box
+   (the containment .ltx_listing uses for code, OXIDIZED_DESIGN #110); border-box
+   keeps the border+padding inside the cap. Desktop/tablet render at \linewidth
+   unchanged. The box is a display, so a block: no paragraph indent shifts it
+   past the viewport. */
+.ltx_framed_verbatim { max-width:100%; overflow-x:auto; box-sizing:border-box; }
+.ltx_framed.ltx_framed_verbatim { display:block; width:fit-content; }
+/* latexml-oxide local delta (not in vanilla LaTeXML.css; issue #702): an fvextra
+   `breaklines` line is a fixed break-indent box beside a print-width \parbox,
+   wider than a phone. As a flex row the parbox shrinks to the capped line and its
+   text reflows, framed (`.ltx_break`) or not; the indent boxes keep their width.
+   An ltx_text kept around the indent boxes and parbox (it carries an id, as
+   with `numbers=left` on an indented line) passes its children to the row. */
+.ltx_text.ltx_verbatim.ltx_inline-block:has(> .ltx_parbox, > .ltx_text > .ltx_parbox) { display:flex; }
+.ltx_verbatim > .ltx_text:has(> .ltx_parbox) { display:contents; }
+.ltx_verbatim > .ltx_inline-block, .ltx_verbatim > .ltx_text > .ltx_inline-block { flex-shrink:0; }
+.ltx_verbatim > .ltx_parbox, .ltx_verbatim > .ltx_text > .ltx_parbox { flex-shrink:1; min-width:0; }
+/* line height 0 just for this layer, to keep the line-box compact */
+.ltx_foreignobject_content {
+    display:block;
+}
+/* Stuff appearing in svg:foreignObject */
+.ltx_svg_fog foreignObject  { margin:0; padding:0; overflow:visible; }
+.ltx_svg_fog foreignObject > p { margin:0; padding:0; display:block; }
+
+/*======================================================================
+ Low-level Basics */
+/* Note that LaTeX(ML)'s font model doesn't map quite exactly to CSS's */
+/* Font Families => font-family */
+.ltx_font_serif      { font-family: serif; }
+.ltx_font_sansserif  { font-family: sans-serif; }
+.ltx_font_typewriter { font-family: monospace; }
+/* dingbats should be converted to unicode? */
+/* Math font families handled within math: script, symbol, fraktur, blackboard ? */
+/* Font Series => font-weight */
+.ltx_font_bold       { font-weight: bold; }
+.ltx_font_medium     { font-weight: normal; }
+/* Font Shapes => font-style or font-variant */
+.ltx_font_italic     { font-style: italic; font-variant:normal; }
+.ltx_font_upright    { font-style: normal; font-variant:normal; }
+.ltx_font_slanted    { font-style: oblique; font-variant:normal; }
+.ltx_font_smallcaps  { font-variant: small-caps; font-style:normal; }
+.ltx_font_oldstyle   { font-variant-numeric: oldstyle-nums; }
+.ltx_font_mathcaligraphic { font-family: "Lucida Calligraphy", "Zapf Chancery","URW Chancery L"; }
+/* Fallbacks for when content+mathvariant cannot be mapped to Unicode */
+.ltx_mathvariant_italic        { font-style: italic; }
+.ltx_mathvariant_bold          { font-weight: bold; }
+.ltx_mathvariant_bold-italic   { font-style: italic; font-weight: bold; }
+.ltx_mathvariant_sans-serif             { font-family: sans-serif; }
+.ltx_mathvariant-bold-sans-serif        { font-family: sans-serif; font-weight: bold; }
+.ltx_mathvariant-sans-serif-italic      { font-family: sans-serif; font-style: italic; }
+.ltx_mathvariant-bold-sans-serif-italic { font-family: sans-serif; font-style: italic; font-weight: bold; }
+.ltx_mathvariant_monospace     { font-family: monospace; }
+/* Can we say anything generic about double-struck, script or fraktur ? */
+.ltx_mathvariant_double-struck { font-weight: bold; }
+.ltx_mathvariant_script        { font-family: "Lucida Calligraphy", "Zapf Chancery","URW Chancery L", cursive; }
+.ltx_mathvariant_bold-script   { font-family: "Lucida Calligraphy", "Zapf Chancery","URW Chancery L", cursive; font-weight: bold; }
+.ltx_mathvariant-fraktur       { }/* ??? */
+.ltx_mathvariant_bold-fraktur  { font-weight: bold; }
+
+/*
+
+.ltx_font_mathscript { ? }
+*/
+cite                 { font-style: normal; }
+
+.ltx_red        { color:red; }
+/*.ltx_centering  { text-align:center; margin:auto; }*/
+/*.ltx_inline-block.ltx_centering,*/
+/* Hmm.... is this right in general? */
+.ltx_centering  { display:block; margin:auto; text-align:center; }
+
+/* Dubious stuff */
+.ltx_hflipped {
+    display:inline-block;
+    transform: scaleX(-1); }
+.ltx_vflipped {
+    display:inline-block;
+    transform: scaleY(-1); }
+
+/* .ltx_phantom handled in xslt */
+/* A text \vphantom is a strut: its argument's height and depth, no width (latex.ltx:15613-15617 `\finph@nt`;
+   DG 2026-11-23). overflow:clip keeps the baseline (hidden would move it to the bottom edge); one \hbox, no wrap. */
+.ltx_phantom.ltx_vphantom {
+  display: inline-block;
+  width: 0;
+  white-space: nowrap;
+  overflow: clip;
+}
+
+.ltx_minipage {
+  align-self: normal;
+  display: inline-block;
+  text-align: justify;
+}
+.ltx_minipage > .ltx_graphics {
+  max-width:100%;
+  height:auto; /* #2392: preserve the emitted aspect-ratio when the width is capped */
+}
+/* latexml-oxide local delta (not in vanilla LaTeXML.css): a box's width (minipage, \parbox, \makebox, p{} cell,
+   tabular*) is its --ltx-box-width (OXIDIZED_DESIGN_DIVERGENCES #1045). Important at zero specificity, it ranks where
+   the inline style's width ranked: over every normal rule, under every other !important one. A width the box's own
+   style sets (varwidth's max-content) wins over it. A stylesheet overrides it with an !important rule. */
+:where([style*="--ltx-box-width:"]:not([style^="width:"], [style*=";width:"], [style*="; width:"])) {
+  width: var(--ltx-box-width, auto) !important;
+}
+/* Its height above the baseline and depth below (\raisebox[h][d], a rotated or scaled box) are --ltx-box-height and
+   --ltx-box-depth, applied the same way: the height as h+d, the depth as the box's drop below the line, unless the
+   box's own style sets that property (a \raise's vertical-align: or bottom:, an author's height:). One rule per
+   case: the custom properties inherit, so a box's own depth is read only where its style sets one. */
+:where([style*="--ltx-box-height:"]:not([style^="height:"], [style*=";height:"], [style*="; height:"])) {
+  height: var(--ltx-box-height) !important;
+}
+:where([style*="--ltx-box-height:"][style*="--ltx-box-depth:"]:not([style^="height:"], [style*=";height:"], [style*="; height:"])) {
+  height: calc(var(--ltx-box-height) + var(--ltx-box-depth)) !important;
+}
+:where([style*="--ltx-box-depth:"]:not([style^="vertical-align:"], [style*=";vertical-align:"], [style*="; vertical-align:"], [style*="; bottom:"])) {
+  vertical-align: calc(-1 * var(--ltx-box-depth)) !important;
+}
+/* arXiv/html_feedback#6895: \scalerel*{obj}{ref} scales obj to ref's (text) height.
+   The scalerel binding wraps obj in .ltx_scalerel; size the box to the line height
+   and let its child (an SVG/picture/rule) fill it, so a picture-based inline icon
+   (e.g. \orcidicon) renders as a text-height glyph instead of its unscaled size. */
+.ltx_scalerel { display:inline-block; height:1em; vertical-align:-0.1em; }
+.ltx_scalerel .ltx_inline-block { height:100%; }
+.ltx_scalerel svg, .ltx_scalerel img { height:100%; width:auto; }
+
+/* The ORCID iD logo (a `\lx@orcidlogo` SVG, shared by \lx@add@orcid and
+   \orcidlink) renders as a text-height inline glyph. It used to be an oversized
+   1.7em badge that overflowed the line (html_feedback #6895, #6016, #5789, #2176,
+   #5615). #6571 &c. */
+.ltx_orcidlogo { height:1em; width:1em; vertical-align:-0.15em; }
+/* Author name + ORCID iD badge on one line ("Name  iD"): the badge is a sibling of
+   the name inside this thin inline wrapper (not in the author-notes group). The
+   name shrinks to its text so the badge sits right after it. */
+.ltx_annotated_personname {
+  display:inline-flex; flex-wrap:wrap; align-items:baseline;
+  justify-content:center; column-gap:0.35em; }
+.ltx_annotated_personname > .ltx_personname { min-width:0; }
+/* latexml-oxide local delta (OXIDIZED_DESIGN_DIVERGENCES #1052, DG 2026-11-16): marked notes follow the name, a shared
+   one once; on the card a body floats under it (2606.00446, 2407.07614, 1706.03762, 1510.02728, 0801.1438), every marked
+   note showing its mark on the name and at its head, one author's too (DG 2026-11-17, 2506.06941's "†"). A shared note's
+   other marks carry a hidden copy of it (ltx_note_copy, DG 2026-11-17): only their classic pop-up shows it. */
+.ltx_annotated_personname:has(> .ltx_note) { display:inline; }
+.ltx_note_shared > .ltx_note_mark > a { color:inherit; text-decoration:none; }
+/* latexml-oxide local delta (OXIDIZED_DESIGN_DIVERGENCES #990, #1063; DG 2026-11-16): a frontmatter note whose glyph is
+   unknown, or which prints none, shows none; with no mark to hover, its text is a line of its own (under an author's
+   name, in the abstract, at the document's level: 2602.04557, 2405.13379, 2506.06941), a picture inline. */
+.ltx_note_unmarked:not(:has(img, svg)) { display:block; font-size:90%; }
+/* (inside a paragraph it stays inline: a field note mid-sentence must not split the sentence, revINVDAGb S1) */
+.ltx_p > .ltx_note_unmarked { display:inline; }
+:is(.ltx_document:not(.ltx_authors_multiline) .ltx_creator:has(.ltx_author_line):not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))), .ltx_authors_multiline .ltx_creator) .ltx_annotated_personname:has(> .ltx_note) { display:flow-root; }
+:is(.ltx_document:not(.ltx_authors_multiline) .ltx_creator:has(.ltx_author_line):not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))), .ltx_authors_multiline .ltx_creator) .ltx_annotated_personname > .ltx_note { display:inline; }
+:is(.ltx_document:not(.ltx_authors_multiline) .ltx_creator:has(.ltx_author_line):not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))), .ltx_authors_multiline .ltx_creator) .ltx_annotated_personname > .ltx_note > .ltx_note_outer:not(.ltx_note_copy) .ltx_note_content {
+    display:block; position:static; float:inline-start; clear:both; width:100%; max-width:none; margin:0.2em 0; padding:0;
+    background:none; border:none; border-radius:0; box-shadow:none; text-align:inherit; }
+:is(.ltx_document:not(.ltx_authors_multiline) .ltx_creator:has(.ltx_author_line):not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))), .ltx_authors_multiline .ltx_creator) .ltx_annotated_personname > .ltx_note > .ltx_note_outer:not(.ltx_note_copy) .ltx_note_content .ltx_note_mark { position:static; }
+:is(.ltx_document:not(.ltx_authors_multiline) .ltx_creator:has(.ltx_author_line):not(:has(.ltx_contact:not(.ltx_author_line):not(.ltx_role_note):not(.ltx_role_thanks))), .ltx_authors_multiline .ltx_creator) .ltx_annotated_personname > .ltx_note > .ltx_note_outer:not(.ltx_note_copy) .ltx_note_type { display:none; }
+.ltx_annotated_personname > .ltx_note:has(~ .ltx_note) > .ltx_note_mark::after { content:","; }
+
+.ltx_overlay {position:relative; }
+.ltx_overlay > span:nth-child(2) {position:absolute; left:0; }
+
+  [style*="--ltx-fg-color:"] {
+    color: var(--ltx-fg-color);
+  }
+  [style*="--ltx-bg-color:"] {
+    background-color: var(--ltx-bg-color);
+  }
+  [style*="--ltx-border-color:"] {
+    border-color: var(--ltx-border-color);
+  }
+  [style*="--ltx-fill-color:"] {
+    fill: var(--ltx-fill-color);
+  }
+  [style*="--ltx-stroke-color:"] {
+    stroke: var(--ltx-stroke-color);
+  }
+
+/* These are my custom bits */
+
+.ltx_page_main {
+  max-width: 85ch; /* Limits text width to roughly 85 characters */
+  margin: 0 auto;  /* Centers the text column on the page */
+  padding: 1rem;   /* Adds breathing room on mobile screens */
+}
+
+
+/* Add horizontal space between adjacent footer/nav links */
+.ltx_page_footer a + a,
+.ltx_page_nav a + a {
+  margin-left: 1em;
+}
+
