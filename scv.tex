@@ -20,7 +20,6 @@
 \usepackage{graphicx}
 \usepackage{graphbox}
 \usepackage{xcolor}
-\usepackage{chngcntr}
 \usepackage{titlesec}
 \usepackage{import}
 \usepackage{vogtwidebar}
@@ -29,14 +28,19 @@
 \usepackage{microtype}
 \usepackage{cancel}
 \usepackage{framed}
-\usepackage{import}
 \usepackage{varioref}
-\usepackage{faktor}
 \usepackage{tabto}
 
 \usepackage{tikz}
 \usetikzlibrary{cd}
 \usepackage{rotating}
+
+\iflatexml
+  \DeclareGraphicsExtensions{.svg,.pdf}
+\else
+  \DeclareGraphicsExtensions{.pdf}
+\fi
+
 
 \usepackage{cellspace}
 \usepackage[toc,nopostdot,sort=use,automake]{glossaries}
@@ -1640,7 +1644,7 @@ See \figureref{fig:polydisc-dist} for the distinguished boundary of the
 bidisc.
 
 \begin{myfig}
-\subimport*{figures/}{polydisc-dist.pdf_t}
+\mypdftfig{polydisc-dist}{ALTTEXT}
 \caption{The distinguished boundary of $\D^2$.\label{fig:polydisc-dist}}
 \end{myfig}
 
@@ -2295,7 +2299,7 @@ See \figureref{fig:convergence-example-2}.
 \end{example}
 
 \begin{myfig}
-\subimport*{figures/}{convergence-example-2.pdf_t}
+\mypdftfig{convergence-example-2}{ALTTEXT}
 \caption{Domain of convergence of $\sum_k z_1^kz_2^k$.\label{fig:convergence-example-2}}
 \end{myfig}
 
@@ -3781,7 +3785,7 @@ the zeros of $\xi \mapsto g(s,\xi)$ are isolated.  See
 \figureref{fig:riemann-ext-zeros}.
 
 \begin{myfig}
-\subimport*{figures/}{riemann-ext-zeros.pdf_t}
+\mypdftfig{riemann-ext-zeros}{ALTTEXT}
 \caption{Good neighborhood of the origin with respect to
 the zero set of $g$.\label{fig:riemann-ext-zeros}}
 \end{myfig}
@@ -4207,7 +4211,7 @@ connected, such that for every $f \in \sO(U)$ there exists an $F \in
 \end{defn}
 
 \begin{myfig}
-\subimport*{figures/}{domain-of-hol-def.pdf_t}
+\mypdftfig{domain-of-hol-def}{ALTTEXT}
 \caption{Definition of domain of holomorphy.\label{fig:domain-of-hol-def}}
 \end{myfig}
 
@@ -4345,7 +4349,7 @@ In $\C^2$ if $m=1$ and $k=1$, see
 the proof).
 
 \begin{myfig}
-\subimport*{figures/}{hartogs-figure.pdf_t}
+\mypdftfig{hartogs-figure}{ALTTEXT}
 \caption{Hartogs figure.\label{fig:hartogs-figure}}
 \end{myfig}
 
@@ -5114,7 +5118,7 @@ The vector field $X$ is nonzero on the circle, so at each point it gives a
 basis of the tangent space.  See \figureref{fig:circle-tangent}.
 
 \begin{myfig}
-\subimport*{figures/}{circle-tangent.pdf_t}
+\mypdftfig{circle-tangent}{ALTTEXT}
 \caption{Tangent vector to a circle.\label{fig:circle-tangent}}
 \end{myfig}
 
@@ -5239,7 +5243,7 @@ See \figureref{fig:deffun-graph}.
 \end{prop}
 
 \begin{myfig}
-\subimport*{figures/}{deffun-graph.pdf_t}
+\mypdftfig{deffun-graph}{ALTTEXT}
 \caption{Defining a domain as a graph.\label{fig:deffun-graph}}
 \end{myfig}
 
@@ -6122,11 +6126,12 @@ $\Im w = \sabs{z_1}^2 + \cdots + \sabs{z_{n-1}}^2$ is also called the
 is defined on the parameters $(z,\Re w)$ of this hypersurface with the
 group law $(z,\Re w)(z',\Re w') =
 (z+z',\Re w + \Re w' + 2 \Im \linnprod{z}{z'})$.
+\end{example}
+
 \begin{myfig}
-\subimport*{figures/}{lewy-hyper.eepic}
+\includegraphics[alt={ALTTEXT}]{figures/lewy-hyper}
 \caption{Lewy hypersurface.\label{fig:lewy-hyper}}
 \end{myfig}
-\end{example}
 
 \begin{exbox}
 \begin{exercise}
@@ -6301,7 +6306,7 @@ $U$ is strongly pseudoconvex at $p$ if and only if $U'$ is strongly pseudoconvex
 \end{thm}
 
 \begin{myfig}
-\subimport*{figures/}{bndry-bihol.pdf_t}
+\mypdftfig{bndry-bihol}{ALTTEXT}
 \caption{Local boundary biholomorphism.\label{fig:bndry-bihol}}
 \end{myfig}
 
@@ -6715,7 +6720,7 @@ Also, we make a ``picture'' of the analytic discs $\varphi_s$ giving the ``tomat
 In the figure, the $U$ is below its boundary $\partial U$, unlike usually.
 
 \begin{myfig}
-\subimport*{figures/}{hartogs-figure-tomato.pdf_t}
+\mypdftfig{hartogs-figure-tomato}{ALTTEXT}
 \caption{Tomato can principle.\label{fig:hartogs-figure-tomato}}
 \end{myfig}
 
@@ -6959,7 +6964,7 @@ weighted more and more as $r \to 1$.
 See \figureref{fig:poisson-kernel}.
 
 \begin{myfig}
-\includegraphics[width=0.5\textwidth,alt={ALTTEXT}]{figures/poisson-kernel.pdf}
+\includegraphics[width=0.5\textwidth,alt={ALTTEXT}]{figures/poisson-kernel}
 \caption{Graph of $P_r$ for $r=0.5$,
 $r=0.7$, and $r=0.85$ on $[-\pi,\pi]$.\label{fig:poisson-kernel}}
 \end{myfig}
@@ -7489,7 +7494,7 @@ how these functions work,
 see \figureref{fig:graph-of-mollifier}.
 
 \begin{myfig}
-\includegraphics[width=0.5\textwidth,alt={ALTTEXT}]{figures/graph-of-mollifier.pdf}
+\includegraphics[width=0.5\textwidth,alt={ALTTEXT}]{figures/graph-of-mollifier}
 \caption{Graphs of $e^{-1/(1-x^2)}$,
 $\frac{1}{0.5}e^{-1/(1-{(x/0.5)}^2)}$, and
 $\frac{1}{0.25}e^{-1/(1-{(x/0.25)}^2)}$.\label{fig:graph-of-mollifier}}
@@ -8076,7 +8081,7 @@ and we are done.
 See \figureref{fig:distfun-hartogs} for the setup.
 
 \begin{myfig}
-\subimport*{figures/}{distfun-hartogs.pdf_t}
+\mypdftfig{distfun-hartogs}{ALTTEXT}
 \caption{Largest disc in the direction of $c$.
 The disc is drawn as a line.\label{fig:distfun-hartogs}}
 \end{myfig}
@@ -8247,7 +8252,7 @@ the distance to $\partial U$.  The setup is illustrated in
 \figureref{fig:hartogs-pseudoconvex-local}.
 
 \begin{myfig}
-\subimport*{figures/}{hartogs-pseudoconvex-local.pdf_t}
+\mypdftfig{hartogs-pseudoconvex-local}{ALTTEXT}
 \caption{Local Hartogs pseudoconvexity.\label{fig:hartogs-pseudoconvex-local}}
 \end{myfig}
 
@@ -8761,7 +8766,7 @@ K + \Delta = \bigcup_{q \in K} \Delta_r(q) \subset \subset U.
 See \figureref{fig:cart-thul-fig}.
 
 \begin{myfig}
-\subimport*{figures/}{cart-thul-fig.pdf_t}
+\mypdftfig{cart-thul-fig}{ALTTEXT}
 \caption{Point in the hull closer to the boundary than closest
 point of $K$.\label{fig:cart-thul-fig}}
 \end{myfig}
@@ -9984,7 +9989,7 @@ identity.
 \end{proof}
 
 \begin{myfig}
-\subimport*{figures/}{zero-onbound.pdf_t}
+\mypdftfig{zero-onbound}{ALTTEXT}
 \caption{Extending a function zero on the boundary.\label{fig:zero-onbound}}
 \end{myfig}
 
@@ -10308,7 +10313,7 @@ $B_{3r/4}(0)$ and zero elsewhere.  Such a $g$ is called a
 \emph{\myindex{cutoff function}}.
 
 \begin{myfig}
-\subimport*{figures/}{cutoff-bt.pdf_t}
+\mypdftfig{cutoff-bt}{ALTTEXT}
 \caption{Cutoff function.\label{fig:cutoff-bt}}
 \end{myfig}
 
@@ -10367,7 +10372,7 @@ $x$ directions, then take a single fixed point $y'$ in the $s$ variables and mak
 cylinder.  See \figureref{fig:cylinder-bt}.
 
 \begin{myfig}
-\subimport*{figures/}{cylinder-bt.pdf_t}
+\mypdftfig{cylinder-bt}{ALTTEXT}
 \caption{Cylinder $D$.\label{fig:cylinder-bt}}
 \end{myfig}
 
@@ -10891,7 +10896,7 @@ As $(D \times W) \cap M \subset K$, we have $\partial \Delta \subset K$.
 See \figureref{fig:lewy-extension-figure}.
 
 \begin{myfig}
-\subimport*{figures/}{lewy-extension-figure.pdf_t}
+\mypdftfig{lewy-extension-figure}{ALTTEXT}
 \caption{Proof of Lewy extension.\label{fig:lewy-extension-figure}}
 \end{myfig}
 
@@ -11136,7 +11141,7 @@ $\Delta_r(z) \subset
 
 \begin{myfig}
 %NOTE: Same as the figure for fig:usingstokes
-\subimport*{figures/}{cauchy-pompeiu.pdf_t}
+\mypdftfig{cauchy-pompeiu}{ALTTEXT}
 \caption{Proof of Cauchy--Pompeiu.\label{fig:cauchy-pompeiu}}
 \end{myfig}
 
@@ -11429,7 +11434,7 @@ then $\psi$ is identically zero
 simply from its definition.  See \figureref{fig:dbarcpt-fig}.
 
 \begin{myfig}
-\subimport*{figures/}{dbarcpt-fig.pdf_t}
+\mypdftfig{dbarcpt-fig}{ALTTEXT}
 \caption{Far enough, $\bar{\partial} \psi = 0$.\label{fig:dbarcpt-fig}}
 \end{myfig}
 
@@ -11493,7 +11498,7 @@ See \figureref{fig:hartogs-fig}.
 \end{thm}
 
 \begin{myfig}
-\subimport*{figures/}{hartogs-fig.pdf_t}
+\mypdftfig{hartogs-fig}{ALTTEXT}
 \caption{Hartogs phenomenon.\label{fig:hartogs-fig}}
 \end{myfig}
 
@@ -12141,7 +12146,7 @@ d \zeta \wedge d \bar{\zeta} .
 
 \begin{myfig}
 %NOTE: Same as the figure for proof of Cauchy--Pompeiu
-\subimport*{figures/}{cauchy-pompeiu.pdf_t}
+\mypdftfig{cauchy-pompeiu}{ALTTEXT}
 \caption{Using Stokes.\label{fig:usingstokes}}
 \end{myfig}
 
@@ -15075,7 +15080,7 @@ the boundary.  So $\lambda$ can be picked to go
 around all the zeros of $z_n \mapsto f(z',z_n)$ exactly once for $z'$ near $p'$.
 
 \begin{myfig}
-\subimport*{figures/}{curve-around-each-zero.pdf_t}
+\mypdftfig{curve-around-each-zero}{ALTTEXT}
 \caption{Curve around each zero.\label{fig:curve-around-each-zero}}
 \end{myfig}
 
@@ -15697,12 +15702,7 @@ See \figureref{fig:cuspintersect} for a
 plot of $X \cap \R^2$.
 
 \begin{myfig}
-\medskip
-\subimport*{figures/}{cusp.eepic}
-\qquad
-\qquad
-\subimport*{figures/}{intersect.eepic}
-\bigskip
+\mypdftfig{cusp-intersect}{ALTTEXT}
 \caption{The cusp $C$ (left), and the intersecting manifolds $X$
 (right).\label{fig:cuspintersect}}
 \end{myfig}
@@ -16099,17 +16099,15 @@ A less trivial example, $z_1^2+\cdots+z_k^2=0$,
 where the singular set is of any given dimension $n-k$,
 is given in
 \exerciseref{exercise:morsesingularity}.
+\end{example}
 
 \begin{myfig}
-\medskip
-\subimport*{figures/}{sidewaysparabola.eepic}
-\bigskip
+\includegraphics[alt={ALTTEXT}]{figures/sidewaysparabola}
 \caption{The sideways parabola $z_2^2-z_1=0$ for real $z_1$ and $z_2$.
-For each nonzero $z_1$, there are two solutions (for negative $z_1$ these
-are obviously not real).  But for each fixed $z_2$, there is exactly
-one solution.\label{fig:sidewaysparabola}}
+For each nonzero $z_1$, there are two $z_2$s (for $z_1 < 0$ these
+are not real).  For each fixed $z_2$, there is exactly
+one $z_1$.\label{fig:sidewaysparabola}}
 \end{myfig}
-\end{example}
 
 Let us prove the version of \thmref{thm:varietysingularity} for
 hypervarieties.
@@ -16328,14 +16326,12 @@ at the point
 $(1,0)$ it is reducible.  There, the subvariety is
 a union of two graphs: $z_2 = \pm \sqrt{z_1}(z_1-1)$.
 See \figureref{fig:locallyredcurve} for a plot in two real dimensions.
+\end{example}
 
 \begin{myfig}
-\medskip
-\subimport*{figures/}{locallyredcurve.eepic}
-\bigskip
+\includegraphics[alt={ALTTEXT}]{figures/locallyredcurve}
 \caption{Locally reducible curve.\label{fig:locallyredcurve}}
 \end{myfig}
-\end{example}
 
 \begin{exbox}
 \begin{exercise}
@@ -16670,15 +16666,15 @@ contained in some single unique complex subvariety inside $M$.  Any complex
 subvariety that contains all the lines $L_\theta$ must contain the entire complex hypersurface given
 by $w = 0$, which is not contained in $M$.
 See \figureref{fig:hyperquadgraph}.
+\end{example}
 
 \begin{myfig}
-\includegraphics[width=0.4\textwidth,alt={ALTTEXT}]{figures/hyperquadgraph.pdf}
+\includegraphics[width=0.4\textwidth,alt={ALTTEXT}]{figures/hyperquadgraph}
 \caption{A trace of the hypersurface in the $(\Re z_1,\Re z_2,\Im w)$
 space.  The traces of the two complex lines $L_0$ and $L_{\pi}$ in the plane
 $w=0$ corresponding to 
 $z_1=z_2$ and $z_1=-z_2$ are visible.\label{fig:hyperquadgraph}}
 \end{myfig}
-\end{example}
 
 \begin{exbox}
 \begin{exercise}
@@ -18145,7 +18141,7 @@ Note that $W$ is a bigger neighborhood in $\R^n$ than
 the image $\varphi(U)$.
 
 \begin{myfig}
-\subimport*{figures/}{manif-bound.pdf_t}
+\mypdftfig{manif-bound}{ALTTEXT}
 \caption{Parametrization at
 an interior and a boundary point of a submanifold.\label{fig:mainf-bound}}
 \end{myfig}
