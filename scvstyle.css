@@ -904,7 +904,3 @@ cite                 { font-style: normal; }
 .ltx_page_nav a + a {
   margin-left: 1em;
 }
-
-body, .ltx_page_main {
-  font-size: 1.25rem;
-}
