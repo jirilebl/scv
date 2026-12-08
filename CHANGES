@@ -9,5 +9,11 @@ and be more precise in the language.
 <li>Add "proper subvariety" to the index.
 <li>In Example 6.5.2, add the possibility of using the zero function to
 define the entire euclidean space as a subvariety.
+<li>In Example C.5, make the big integral a bit more digestable to
+automated parsers by not splitting the integral over lines
+by simply writing it as 3 iterated integrals.  We drop some parentheses,
+they are balanced over lines, but it's a bit more notation.
+<li>Rewrite the last computation in Appendix C to fit/parse better
+using the evaluation bracket
 
 See https://www.jirka.org/scv/changes.html for older changes.

@@ -42,6 +42,9 @@
 
 \iflatexml
   \newcommand{\widebar}[1]{\overline{#1}}
+
+  %ignore pagebreaks, they are only for the PDF output
+  \renewcommand{\pagebreak}[1][4]{}
 \else
   \providecommand{\lxFcn}[1]{#1}
   \providecommand{\lxID}[1]{#1}
@@ -296,6 +299,8 @@
 \newcommand{\Torsion}{\operatorname{Torsion}}
 \newcommand{\Ext}{\operatorname{Ext}}
 \newcommand{\Hom}{\operatorname{Hom}}
+
+\newcommand{\subsetsubset}{\mathrel{\subset\subset}}
 
 %extra thingies
 %\newcommand{\mapsfrom}{\ensuremath{\text{\reflectbox{$\mapsto$}}}}
@@ -7672,7 +7677,8 @@ f_\epsilon(0)
 d\theta_1 \cdots d\theta_n \right)
 \\
 %& \phantom{=}\qquad
-& \hspace{2.8in}
+%& \hspace{2.8in}
+& \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad
 g_\epsilon (r_1,\ldots,r_n) \,
  r_1 \cdots r_n \,d r_1 \cdots d r_n
 \\
@@ -7688,7 +7694,8 @@ g_\epsilon (r_1,\ldots,r_n) \,
 d\theta_2 \cdots d\theta_n \right)
 \\
 %& \phantom{=}\qquad
-& \hspace{2.8in}
+%& \hspace{2.8in}
+& \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad
 g_\epsilon (r_1,\ldots,r_n) \,
  r_1 \cdots r_n \,d r_1 \cdots d r_n
 \\
@@ -7934,8 +7941,9 @@ respect to $\sF$, as the set
 \text{ for all $f \in \sF$ } \Bigr\} .
 \end{equation*}
 An open set $U$ is \emph{convex with respect to $\sF$}\index{convex!with respect to $\sF$}
-if for every $K \subset \subset U$, the hull $\widehat{K} \subset \subset U$.%
-\footnote{Recall that $\subset \subset$ means a relatively
+if for every $K \subsetsubset U$,
+the hull $\widehat{K} \subsetsubset U$.%
+\footnote{Recall that $\subsetsubset$ means a relatively
 compact subset;
 the closure in the relative (subspace) topology is compact.}
 \end{defn}
@@ -7991,9 +7999,9 @@ principle!second version}, second version]
 Suppose an open set $U \subset \C^n$ is convex with respect to plurisubharmonic
 functions,
 then given any collection of closed analytic discs $\Delta_\alpha \subset U$
-such that $\bigcup_\alpha \partial \Delta_\alpha \subset \subset U$,
+such that $\bigcup_\alpha \partial \Delta_\alpha \subsetsubset U$,
 we have
-$\bigcup_\alpha \Delta_\alpha \subset \subset U$.
+$\bigcup_\alpha \Delta_\alpha \subsetsubset U$.
 \end{thm}
 
 Various similar theorems are named the
@@ -8015,7 +8023,7 @@ $\partial \Delta_\alpha$.
 In other words,
 $\bigcup_\alpha \Delta_\alpha$ is in the hull of
 $\bigcup_\alpha \partial \Delta_\alpha$ and therefore
-$\bigcup_\alpha \Delta_\alpha \subset \subset U$ by convexity.
+$\bigcup_\alpha \Delta_\alpha \subsetsubset U$ by convexity.
 \end{proof}
 
 Let us illustrate the failure of the continuity principle.
@@ -8036,7 +8044,7 @@ see the exercises below.
 
 \begin{exbox}
 \begin{exercise}
-Suppose $U \subset \C^n$ is a domain and $K \subset \subset U$ is a nonempty
+Suppose $U \subset \C^n$ is a domain and $K \subsetsubset U$ is a nonempty
 compact subset.  Prove that $U \setminus K$ is not convex with respect to
 plurisubharmonic functions.
 \end{exercise}
@@ -8055,9 +8063,9 @@ Kontinuit\"atssatz, and its converse, for geometric convexity:
 Prove that a domain $U \subset \R^n$ is geometrically convex if and only if
 whenever $[x_\alpha,y_\alpha] \subset U$
 is a collection of straight line segments such that
-$\bigcup_{\alpha} \{ x_\alpha,y_\alpha \} \subset \subset U$
+$\bigcup_{\alpha} \{ x_\alpha,y_\alpha \} \subsetsubset U$
 implies
-$\bigcup_{\alpha} [ x_\alpha,y_\alpha ] \subset \subset U$.
+$\bigcup_{\alpha} [ x_\alpha,y_\alpha ] \subsetsubset U$.
 \end{exercise}
 \end{exbox}
 
@@ -8069,7 +8077,7 @@ of the domain.
 \pagebreak[2]
 Let $U \subset \C^n$ be open.  An $f \colon U \to \R$ is an \emph{\myindex{exhaustion function}} for $U$ if
 \begin{equation*}
-\bigl\{ z \in U : f(z) < r \bigr\} \subset \subset U
+\bigl\{ z \in U : f(z) < r \bigr\} \subsetsubset U
 \qquad \text{for every $r \in \R$.}
 \end{equation*}
 A domain $U \subset \C^n$ is
@@ -8095,7 +8103,7 @@ check directly that it is plurisubharmonic.
 \begin{example}
 The entire $\C^n$ is Hartogs pseudoconvex as $\snorm{z}^2$ is
 a continuous plurisubharmonic exhaustion function.
-Also, because $\snorm{z}^2$ is plurisubharmonic, then given any $K \subset \subset
+Also, because $\snorm{z}^2$ is plurisubharmonic, then given any $K \subsetsubset
 \C^n$, the hull $\widehat{K}$ with respect to plurisubharmonic functions must
 be bounded.  In other words, $\C^n$ is convex with respect to
 plurisubharmonic functions.
@@ -8119,9 +8127,9 @@ The conclusion of
 \hyperref[thm:contprinciple2]{Kontinuit\"atssatz (second version)}
 holds:
 for any collection of closed analytic discs $\Delta_\alpha \subset U$
-such that $\bigcup_\alpha \partial \Delta_\alpha \subset \subset U$,
+such that $\bigcup_\alpha \partial \Delta_\alpha \subsetsubset U$,
 we have
-$\bigcup_\alpha \Delta_\alpha \subset \subset U$.
+$\bigcup_\alpha \Delta_\alpha \subsetsubset U$.
 \end{enumerate}
 \end{thm}
 \end{samepage}
@@ -8139,10 +8147,10 @@ $z \mapsto \max \{ -\log \rho(z) , \snorm{z}^2 \}$.
 $\Rightarrow$
 \ref{thm:pscvx:itemiii}:
 Suppose $f$ is a continuous plurisubharmonic exhaustion function.
-If $K \subset \subset U$, then for some $r$ we have
-$K \subset \{ z \in U : f(z) < r \} \subset \subset U$.
+If $K \subsetsubset U$, then for some $r$ we have
+$K \subset \{ z \in U : f(z) < r \} \subsetsubset U$.
 But then by definition of the hull $\widehat{K}$ we have
-$\widehat{K} \subset \{ z \in U : f(z) < r \} \subset \subset U$.
+$\widehat{K} \subset \{ z \in U : f(z) < r \} \subsetsubset U$.
 
 \ref{thm:pscvx:itemiii}
 $\Rightarrow$
@@ -8220,19 +8228,19 @@ Then
 \bigcup_{\sabs{t} < t_0} \varphi_t(\partial \Delta)
 \subset
 \bigcup_{\sabs{t} \leq t_0} \varphi_t(\partial \Delta)
-\subset \subset U ,
+\subsetsubset U ,
 \end{equation*}
 because continuous functions take compact sets to compact sets.
 The hypothesis \ref{thm:pscvx:itemiv} implies
 \begin{equation*}
 \bigcup_{\sabs{t} < t_0} \varphi_t(\Delta)
-\subset \subset U  .
+\subsetsubset U  .
 \end{equation*}
 By continuity again,
 $\bigcup_{\sabs{t} \leq t_0} \varphi_t(\Delta)
-\subset \subset U$, and so
+\subsetsubset U$, and so
 $\bigcup_{\sabs{t} < t_0+\epsilon} \varphi_t(\Delta)
-\subset \subset U$
+\subsetsubset U$
 for some $\epsilon > 0$.
 Consequently $\varphi_t(\Delta) \subset U$
 for all $t$ with $\sabs{t} < 1$.  Thus
@@ -8700,7 +8708,7 @@ define the
 \text{ for all $f \in \sO(U)$}  \Bigr\} .
 \end{equation*}
 A domain $U$ is \emph{\myindex{holomorphically convex}} if whenever
-$K \subset \subset U$, then $\widehat{K}_U \subset \subset U$.
+$K \subsetsubset U$, then $\widehat{K}_U \subsetsubset U$.
 In other words, $U$ is holomorphically convex if it is convex with
 respect to moduli of holomorphic functions on $U$.\footnote{Sometimes simply
 $\widehat{K}$ is used, but we use
@@ -8743,7 +8751,7 @@ See \exerciseref{exercise:modholplush}.
 \begin{exercise}
 Prove that every domain $U \subset \C$ is holomorphically convex by
 giving a topological description of $\widehat{K}_U$ for every
-compact $K \subset \subset U$.  Hint: Runge may be useful.
+compact $K \subsetsubset U$.  Hint: Runge may be useful.
 \end{exercise}
 
 \begin{exercise}
@@ -8788,7 +8796,7 @@ holomorphically convex.
 In the definition of holomorphic hull of $K$, replace $U$ with $\C^n$
 and $\sO(U)$ with holomorphic polynomials on $\C^n$, to get the
 \emph{\myindex{polynomial hull}} of $K$.  Prove that the polynomial hull of
-$K \subset \subset \C^n$ is the same as the holomorphic hull $\widehat{K}_{\C^n}$.
+$K \subsetsubset \C^n$ is the same as the holomorphic hull $\widehat{K}_{\C^n}$.
 \end{exercise}
 
 \begin{exercise}
@@ -8811,7 +8819,7 @@ then so are all the topological components of $U_1 \cap U_2$.
 Let $n \geq 2$ and $U \subset \C^n$ be a domain.
 \begin{exparts}
 \item
-Let $K \subset \subset U$ be
+Let $K \subsetsubset U$ be
 nonempty and compact. Prove $U \setminus K$ is not
 holomorphically convex.
 \item
@@ -8837,7 +8845,7 @@ Let $U \subsetneq \C^n$ be a domain.  The following are equivalent:
 \item \label{thm:cartthul:domhol}
 $U$ is a domain of holomorphy.
 \item \label{thm:cartthul:disthull}
-For all $K \subset \subset U$,
+For all $K \subsetsubset U$,
 $\operatorname{dist}(K,\partial U) = \operatorname{dist}(\widehat{K}_U,\partial U)$.
 \item \label{thm:cartthul:holconv}
 $U$ is holomorphically convex.
@@ -8847,14 +8855,14 @@ $U$ is holomorphically convex.
 \begin{proof}
 We start with \ref{thm:cartthul:domhol} $\Rightarrow$
 \ref{thm:cartthul:disthull}.
-Consider a $K \subset
-\subset U$ with $\operatorname{dist}(K,\partial U) > \operatorname{dist}(\widehat{K}_U,\partial U)$.
+Consider a $K \subsetsubset U$ with
+$\operatorname{dist}(K,\partial U) > \operatorname{dist}(\widehat{K}_U,\partial U)$.
 After a possible rotation by a unitary,
 there is a point $p \in \widehat{K}_U$ and a polydisc
 $\Delta = \Delta_r(0)$ with polyradius $r = (r_1,\ldots,r_n)$ such that
 $p + \Delta = \Delta_r(p)$ contains a point of $\partial U$, but
 \begin{equation*}
-K + \Delta = \bigcup_{q \in K} \Delta_r(q) \subset \subset U.
+K + \Delta = \bigcup_{q \in K} \Delta_r(q) \subsetsubset U.
 \end{equation*}
 See \figureref{fig:cart-thul-fig}.
 
@@ -8889,8 +8897,8 @@ Finally, we prove
 \ref{thm:cartthul:holconv} $\Rightarrow$
 \ref{thm:cartthul:domhol}.
 Suppose $U$ is holomorphically convex.  Let $p \in \partial U$.
-By convexity, choose nested compact sets $K_{\ell-1} \subsetneq K_\ell \subset
-\subset U$ such that $\bigcup_\ell K_\ell = U$, and $\widehat{(K_\ell)}_U =
+By convexity, choose nested compact sets $K_{\ell-1} \subsetneq K_\ell
+\subsetsubset U$ such that $\bigcup_\ell K_\ell = U$, and $\widehat{(K_\ell)}_U =
 K_\ell$.
 As the sets exhaust $U$, we can perhaps pass to a subsequence
 to ensure that
@@ -10719,14 +10727,22 @@ For the given $r>0$ and $d>0$,
 {\left(\frac{\ell}{\pi}\right)}^{n/2}
 \int_{x \in \R^n}
 e^{  -\ell [\tilde{x}+i\varphi(\tilde{x},y') - x-i\varphi(x,y')]^2 }
-\\
+\iflatexml
+  %nothing
+\else
+  \\
+\fi
 g(x) f(x,y')
 dx_1  \wedge
 \cdots \wedge
 dx_{n-1}
 \wedge
 \bigl(dx_{n} + i d_x \psi (x,y') \bigr)
-%\\
+\iflatexml
+  \\
+\else
+  %nothing
+\fi
 = f(\tilde{x},y')
 \end{multline*}
 uniformly in $(\tilde{x},y') \in K'$.
@@ -10767,7 +10783,11 @@ e^{  -\ell [\tilde{x}+i\varphi(\tilde{x},y') - x-i\varphi(x,y')]^2 } g(x) f(x,y'
 e^{-{\left[\xi +
 i\sqrt{\ell}\left(\varphi\left(\tilde{x}+\frac{\xi}{\sqrt{\ell}},y'\right) -
 \varphi(\tilde{x},y')\right)\right  ]}^2}
-\\
+\iflatexml
+  %nothing
+\else
+  \\
+\fi
 g\left(\tilde{x}+\frac{\xi}{\sqrt{\ell}}\right)
 f\left(\tilde{x}+\frac{\xi}{\sqrt{\ell}},y'\right)
 \det \left[\frac{\partial z}{\partial
@@ -10877,7 +10897,7 @@ $f$ is real-analytic.
 
 \begin{exercise}
 Suppose $M \subset \C^n$ is given by $\Im z_n = 0$.  Use the standard
-Weierstrass approximation theorem to show that given a $K \subset \subset M$,
+Weierstrass approximation theorem to show that given a $K \subsetsubset M$,
 and a smooth CR function $f \colon M \to \C$, then $f$ can be uniformly approximated
 by holomorphic polynomials on $K$.
 \end{exercise}
@@ -11043,7 +11063,7 @@ such that $F|_{\partial U} = f$.
 A strongly convex domain is strongly pseudoconvex, so $f$ must extend to the
 inside locally near every point.  The extension is locally unique as any two
 extensions have the same boundary values.  Therefore, there exists a set
-$K \subset \subset U$ such that $f$ extends to $U \setminus K$.
+$K \subsetsubset U$ such that $f$ extends to $U \setminus K$.
 Via an exercise below we can assume that $K$ is strongly convex and
 therefore we can apply the special case of Hartogs phenomenon
 that you proved in \exerciseref{exercise:convexhartogs} to find an
@@ -11087,7 +11107,7 @@ Let $M \subset \C^3$ be defined by $\Im w = \sabs{z_1}^2-\sabs{z_2}^2$.
 \item
 Show that for this $M$,
 the conclusion of Baouendi--Tr{\`e}ves holds with
-an arbitrary compact subset $K \subset \subset M$.
+an arbitrary compact subset $K \subsetsubset M$.
 \item
 Use this to show that every
 smooth CR function $f \colon M \to \C$ is a restriction of an entire holomorphic function
@@ -11229,8 +11249,7 @@ We are really using Green's theorem, which is the generalized
 Stokes' theorem in $2$ dimensions. See \thmref{thm:greens}.},
 but the integrand is not smooth at $z$.
 Let $\Delta_r(z)$ be a small disc such that
-$\Delta_r(z) \subset
-\subset U$.  See \figureref{fig:cauchy-pompeiu}.
+$\Delta_r(z) \subsetsubset U$.  See \figureref{fig:cauchy-pompeiu}.
 
 \begin{myfig}
 %NOTE: Same as the figure for fig:usingstokes
@@ -11546,7 +11565,7 @@ $\psi$ need not have compact support.
 \begin{exercise} \label{exercise:supportofpsi}
 \begin{exparts}
 \item
-Show that if $g$ is supported in $K \subset \subset \C^n$, $n \geq 2$,
+Show that if $g$ is supported in $K \subsetsubset \C^n$, $n \geq 2$,
 then $\psi$ is supported in the complement of the unbounded component
 of $\C^n \setminus K$.  In particular, show that if $K$ is the support of
 $g$ and $\C^n \setminus K$ is connected, then the support of
@@ -11584,7 +11603,7 @@ standard one given nowadays due to Leon Ehrenpreis from 1961.
 
 \begin{thm}[Hartogs phenomenon]\index{Hartogs phenomenon}
 Let $U \subset \C^n$ be a domain, $n \geq 2$, and let
-$K \subset \subset U$ be a compact set such that
+$K \subsetsubset U$ be a compact set such that
 $U \setminus K$ is connected.  Every holomorphic $f \colon U \setminus K \to \C$
 extends uniquely to a holomorphic function on $U$.
 See \figureref{fig:hartogs-fig}.
@@ -11754,8 +11773,12 @@ for each fixed $z_3^0,z_4^0,\ldots,z_n^0$,
 \bigl\{ (z_1,z_2) \in \C^2 :
 (z_1,z_2,z_3^0,\ldots,z_n^0) \in U \setminus W
 \bigr\}
-\\
-\subset \subset
+\iflatexml
+  %nothing
+\else
+  \\
+\fi
+\subsetsubset
 \bigl\{ (z_1,z_2) \in \C^2 :
 (z_1,z_2,z_3^0,\ldots,z_n^0) \in U
 \bigr\} .
@@ -12980,8 +13003,8 @@ $U$ is convex with respect to plurisubharmonic functions.
 \item
 $U$ is holomorphically convex.
 \item
-$\dist(K,\partial U) = \dist(\hat{K}_U,\partial U)$ for every $K \subset
-\subset U$.
+$\dist(K,\partial U) = \dist(\hat{K}_U,\partial U)$ for every
+$K \subsetsubset U$.
 \item
 $H^{(0,q)}(U) = 0$ for all $1 \leq q \leq n-1$.
 \item
@@ -13781,7 +13804,7 @@ the $A^2(U)$ norm bounds the
 uniform norm on compact sets.
 
 \begin{lemma} \label{lemma:bergmanKbound}
-Let $U \subset \C^n$ be a domain and $K \subset \subset U$ compact.  Then
+Let $U \subset \C^n$ be a domain and $K \subsetsubset U$ compact.  Then
 there exists a constant $C_K$, such that
 \begin{equation*}
 \snorm{f}_K
@@ -14045,7 +14068,7 @@ K_U(z,\bar{\zeta}) =
 \varphi_\ell(z) .
 \end{equation*}
 The convergence is in $L^2$ as a function of $z$, for a fixed $\zeta$.
-Let $K \subset \subset U$ be a compact set.
+Let $K \subsetsubset U$ be a compact set.
 Via \lemmaref{lemma:bergmanKbound}, $L^2$ convergence in $A^2(U)$ is uniform convergence on
 compact sets.  Therefore, for a fixed $\zeta$ the convergence is uniform in
 $z \in K$.  In particular, we get pointwise convergence.  So,
@@ -14922,14 +14945,16 @@ the expression does give the quotient in the division with remainder.
 
 Write $f$ using the Cauchy integral formula in $z_n$ and
 subtract $qP$ to obtain $r$:
-\begin{multline*}
-r(z',z_n) = f(z',z_n) - q(z',z_n)P(z',z_n)
+\begin{equation*}
+\begin{split}
+r(z',z_n) & = f(z',z_n) - q(z',z_n)P(z',z_n)
 \\
-=
+& =
 \frac{1}{2\pi i}
 \int_{\partial D} \frac{f(z',\zeta)P(z',\zeta) - f(z',\zeta)P(z',z_n)}{P(z',\zeta)(\zeta-z_n)}
 \,d\zeta .
-\end{multline*}
+\end{split}
+\end{equation*}
 We need to show $r$ is a polynomial in $z_n$ of degree less than
 $k$.  In the expression inside the integral, the numerator is
 of the form $\sum_{\ell=1}^k h_\ell(z',\zeta)(\zeta^\ell-z_n^\ell)$ and is therefore
@@ -16371,7 +16396,6 @@ in the proof.
 \end{exercise}
 
 \begin{exercise} \label{exercise:morsesingularity}
-\pagebreak[3]
 \begin{exparts}
 \item
 Prove that the hypervariety in $\C^n$, $n \geq 2$, given by $z_1^2 + z_2^2 + \cdots + z_n^2 = 0$
@@ -17126,7 +17150,7 @@ $\partial S$, and its interior by
 \glsadd{not:interior}%
 $S^\circ$.
 If $S$ is a relatively compact subset of $X$
-(its closure in $X$ is compact), we write $S \subset \subset X$.
+(its closure in $X$ is compact), we write $S \subsetsubset X$.
 
 \glsadd{not:function}%
 We denote a function with domain $X$ and codomain $Y$ by
@@ -17954,7 +17978,7 @@ Suppose $U \subset \C$ is an open set and $A \subset \bP^1 \setminus U$
 is a set containing at least one point from each component of
 $\bP^1 \setminus U$.  Suppose $f \colon U \to \C$ is holomorphic.
 Then for every $\epsilon > 0$ and every compact
-$K \subset \subset U$, there exists a rational function $R$ with poles in $A$
+$K \subsetsubset U$, there exists a rational function $R$ with poles in $A$
 such that
 \begin{equation*}
 \sabs{R(z) - f(z)} < \epsilon \qquad \text{for all $z \in K$}.
@@ -17968,7 +17992,7 @@ is Mergelyan's theorem.
 It may be good to note that Mergelyan does not follow from Runge.
 
 \begin{thm}[Mergelyan]\index{Mergelyan's theorem} \label{thm:mergelyan}
-Suppose $K \subset \subset \C$ is a compact set such that $\C \setminus K$
+Suppose $K \subsetsubset \C$ is a compact set such that $\C \setminus K$
 is connected and
 $f \colon K \to \C$ is a continuous function that is
 holomorphic in the interior $K^\circ$.
@@ -18603,8 +18627,7 @@ Then
 \sum_{\ell}
 \int_M \omega_\ell .
 \end{equation*}
-Again, the sum has to exist, such as when $\omega$ is compactly supported
-and the sum is finite.
+Again, the sum has to exist.
 
 The only nontrivial differential forms on $\R^n$
 are $0,1,2,\ldots,n$ forms.  The only $n$-forms are
@@ -18618,7 +18641,7 @@ volume form.  Integrating it over a domain (an $n$-dimensional submanifold)
 gives the standard volume integral.
 
 More generally, one defines integration of $k$-forms over $k$-chains,
-which are just linear combinations of smooth submanifolds, but we do not
+which are linear combinations of smooth submanifolds, but we do not
 need that level of generality.
 
 \medskip
@@ -18641,6 +18664,7 @@ Then
 \Bigl(
 P\bigl(\cos(t),\sin(t)\bigr) \bigl(-\sin(t)\bigr)  +
 Q\bigl(\cos(t),\sin(t)\bigr) \cos(t) \Bigr) \, dt .
+\avoidbreak
 \end{equation*}
 We can ignore the point $(-1,0)$ as a single point is of $1$-dimensional
 measure zero.
@@ -18703,7 +18727,6 @@ Then
 \int_M \omega & =
 \int_{-\pi}^\pi
 \int_{0}^{\pi/2}
-\biggl[
 P\bigl(\varphi(\psi,\theta)\bigr) \biggl(
 \frac{\partial \varphi_1}{\partial \psi}
 \frac{\partial \varphi_2}{\partial \theta}
@@ -18711,9 +18734,11 @@ P\bigl(\varphi(\psi,\theta)\bigr) \biggl(
 \frac{\partial \varphi_2}{\partial \psi}
 \frac{\partial \varphi_1}{\partial \theta}
 \biggr)
+\, d\theta \, d\psi
 \\
-& \hspace{2.4cm}
-+
+& \quad +
+\int_{-\pi}^\pi
+\int_{0}^{\pi/2}
 Q\bigl(\varphi(\psi,\theta)\bigr) \biggl(
 \frac{\partial \varphi_1}{\partial \psi}
 \frac{\partial \varphi_3}{\partial \theta}
@@ -18721,9 +18746,11 @@ Q\bigl(\varphi(\psi,\theta)\bigr) \biggl(
 \frac{\partial \varphi_3}{\partial \psi}
 \frac{\partial \varphi_1}{\partial \theta}
 \biggr)
+\, d\theta \, d\psi
 \\
-& \hspace{2.4cm}
-+
+& \quad +
+\int_{-\pi}^\pi
+\int_{0}^{\pi/2}
 R\bigl(\varphi(\psi,\theta)\bigr) \biggl(
 \frac{\partial \varphi_2}{\partial \psi}
 \frac{\partial \varphi_3}{\partial \theta}
@@ -18731,29 +18758,28 @@ R\bigl(\varphi(\psi,\theta)\bigr) \biggl(
 \frac{\partial \varphi_3}{\partial \psi}
 \frac{\partial \varphi_2}{\partial \theta}
 \biggr)
-\biggr]\, d\theta \, d\psi
+\, d\theta \, d\psi
 \\
 & =
 \int_{-\pi}^\pi
 \int_{0}^{\pi/2}
-\Bigl[
 P\bigl(\cos(\theta)\sin(\psi),\sin(\theta)\sin(\psi),\cos(\psi)\bigr)
 \cos(\psi)\sin(\psi)
+\, d\theta \, d\psi
 \\
-& \hspace{2.4cm}
-+
+& \quad +
+\int_{-\pi}^\pi
+\int_{0}^{\pi/2}
 Q\bigl(\cos(\theta)\sin(\psi),\sin(\theta)\sin(\psi),\cos(\psi)\bigr)
 \bigl(-\sin(\theta)\sin^2(\psi)\bigr)
+\, d\theta \, d\psi
 \\
-& \hspace{2.4cm}
-+
+& \quad +
+\int_{-\pi}^\pi
+\int_{0}^{\pi/2}
 R\bigl(\cos(\theta)\sin(\psi),\sin(\theta)\sin(\psi),\cos(\psi)\bigr)
 \cos(\theta)\sin^2(\psi)
-\Bigr]
-\,
-d\theta
-\,
-d\psi .
+\, d\theta \, d\psi .
 \end{split}
 \end{equation*}
 
@@ -18954,19 +18980,11 @@ calculus,
 \\
 & =
 {(-1)}^{k-1}
-\left(
 \int_{\pi_k(U)}
-f(x_1,\ldots,x_{k-1}, \beta_k(x'), x_{k+1}, \ldots, x_n)
+\Bigl[
+f(x_1,\ldots,x_k,\ldots,x_{n})
+\Bigr]_{x_k=\alpha_k(x')}^{\beta_k(x')}
 \,dV_{n-1}
-\right.
-\\
-& \phantom{={(-1)}^{k-1}x}
-\left.
--
-\int_{\pi_k(U)}
-f(x_1,\ldots,x_{k-1}, \alpha_k(x'), x_{k+1}, \ldots, x_n)
-\,dV_{n-1}
-\right)
 =
 \int_{\partial U} \omega .
 \end{split}
