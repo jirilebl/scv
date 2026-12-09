@@ -1418,7 +1418,8 @@ as in
 by plotting against the moduli of the variables.
 
 \begin{myfig}
-\mypdftfig{polydisc}{Shaded unit square in the first quadrant with axes labeled
+\mypdftfig{polydisc}{%
+Shaded unit square in the first quadrant with axes labeled
 modulus of z sub 1 and modulus of z sub 2.
 The square is labeled D squared and its top and right sides,
 drawn in bold, are labeled boundary of D squared.}
@@ -1467,7 +1468,8 @@ it is called a \emph{Reinhardt domain}---more on this later.
 A picture of $\bB_2$ is in \figureref{fig:ball}.
 
 \begin{myfig}
-\mypdftfig{ball}{Shaded quarter of the unit disc in the first quadrant with axes labeled
+\mypdftfig{ball}{%
+Shaded quarter of the unit disc in the first quadrant with axes labeled
 modulus of z sub 1 and modulus of z sub 2.
 The region is labeled B sub 2 and its bold circular arc
 is labeled boundary of B sub 2.}
@@ -1754,7 +1756,8 @@ See \figureref{fig:polydisc-dist} for the distinguished boundary of the
 bidisc.
 
 \begin{myfig}
-\mypdftfig{polydisc-dist}{Shaded unit square in the first quadrant with axes labeled
+\mypdftfig{polydisc-dist}{%
+Shaded unit square in the first quadrant with axes labeled
 modulus of z sub 1 and modulus of z sub 2,
 labeled D squared, with its bold top and right sides
 labeled boundary of D squared.
@@ -2414,7 +2417,8 @@ See \figureref{fig:convergence-example-2}.
 \end{example}
 
 \begin{myfig}
-\mypdftfig{convergence-example-2}{In the first quadrant with axes labeled
+\mypdftfig{convergence-example-2}{%
+In the first quadrant with axes labeled
 modulus of z sub 1 and modulus of z sub 2,
 the region under the hyperbola
 modulus of z sub 1 times modulus of z sub 2 equals 1 is shaded.
@@ -3505,13 +3509,15 @@ fixed, which corresponds to the vertical gray line on the left.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{rothstein}{Left: the bidisc drawn as a shaded square with axes labeled
+\mypdftfig{rothstein}{%
+Left: the bidisc drawn as a shaded square with axes labeled
 modulus of z sub 1 and modulus of z sub 2.
-Gray horizontal lines at heights w sub 1, w sub 2, up to w sub k,
-cross a vertical gray line, giving points zeta comma w sub 1,
-zeta comma w sub 2, and so on up to zeta comma w sub k,
-with the point zeta comma e to the i theta on the top edge.
-Right: a disc with the points w sub 1, w sub 2, up to w sub k
+Gray horizontal lines at heights w sub 1, w sub 2, etc., converge
+to the top boundary.  A vertical gray line accross the square
+ends at the top at the point zeta comma e to the i theta,
+and the crossing of the horizontal lines and the vertical line
+is similarly labeled as zeta comma w sub k.
+Right: a disc with the points w sub 1, w sub 2, etc.,
 approaching the point e to the i theta on the boundary circle.}
 \caption{The proof of Rothstein's theorem.\label{fig:rothstein}}
 \end{myfig}
@@ -3911,13 +3917,16 @@ the zeros of $\xi \mapsto g(s,\xi)$ are isolated.  See
 \figureref{fig:riemann-ext-zeros}.
 
 \begin{myfig}
-\mypdftfig{riemann-ext-zeros}{Two curves where g of z equals 0 crossing at the origin,
+\mypdftfig{riemann-ext-zeros}{%
+Two curves where g of z equals 0 crossing at the origin,
 with z prime as the horizontal axis and z sub n as the vertical axis.
-A shaded rectangle around the origin has width 2 epsilon
-in the z prime direction and height 2 r in the z sub n direction.
-The curves exit the rectangle through its left and right sides,
-not through the top or bottom.
-A dotted vertical line z prime equals s crosses the rectangle.}
+A shaded rectangle around the origin goes epsilon in both horizontal
+directions from the
+z sub n axis and r in both vertical directions from the
+z prime axis.  The top and bottom boundary is marked in dark line
+and the curves where g is zero fit within it, never touching the top
+or bottom of the shaded region and instead leaving at the sides.
+A vertical dotted line z prime equals s goes through the shaded region.}
 \caption{Good neighborhood of the origin with respect to
 the zero set of $g$.\label{fig:riemann-ext-zeros}}
 \end{myfig}
@@ -4343,9 +4352,9 @@ connected, such that for every $f \in \sO(U)$ there exists an $F \in
 \end{defn}
 
 \begin{myfig}
-\mypdftfig{domain-of-hol-def}{Three regions: a large region U, and a region W that
-overlaps U and sticks out of it to the right.
-A smaller region V lies inside both U and W.}
+\mypdftfig{domain-of-hol-def}{%
+Two regions U and W overlap.  Inside the overlap
+is a third region V.}
 \caption{Definition of domain of holomorphy.\label{fig:domain-of-hol-def}}
 \end{myfig}
 
@@ -4483,7 +4492,8 @@ In $\C^2$ if $m=1$ and $k=1$, see
 the proof).
 
 \begin{myfig}
-\mypdftfig{hartogs-figure}{Left: with axes labeled modulus of z and modulus of w,
+\mypdftfig{hartogs-figure}{%
+Left: with axes labeled modulus of z and modulus of w,
 a shaded set H in the unit square, consisting of the
 rectangle where modulus of w is less than b,
 together with the vertical strip where modulus of z is between a and 1.
@@ -4758,12 +4768,13 @@ and Continuous Versions of the Continuity Principle}, The Journal of
 Geometric Analysis, \textbf{32} (2022), Paper No. 226.}
 
 \begin{myfig}
-\mypdftfig{contprinc1}{A domain U with a sequence of line segments with black dots at their
+\mypdftfig{contprinc1}{%
+A domain U with a sequence of line segments with black dots at their
 endpoints.  The segments get closer to a limit segment near the bottom.
 The endpoints all lie inside U, but the middle of the limit segment
-lies outside U.
-A dotted square labeled Delta sub s of p sits on the middle
-of the segments.}
+touches the boundary of U.
+A small dotted square labeled Delta sub s of p is centered 
+at the point where the limit segment meets the boundary of U.}
 \caption{Continuity principle for extension of
 functions.\label{fig:contprinc1}}
 \end{myfig}
@@ -4881,7 +4892,8 @@ that is, the $r$ is infinitely differentiable.
 \end{defn}
 
 \begin{myfig}
-\mypdftfig{deffun}{A shaded domain U whose boundary passes through a point p.
+\mypdftfig{deffun}{%
+A shaded domain U whose boundary passes through a point p.
 A neighborhood V of p is drawn around it.
 Inside V, r is less than 0 on the U side, r is greater than 0
 on the other side, and r equals 0 on the boundary.}
@@ -5267,9 +5279,10 @@ The vector field $X$ is nonzero on the circle, so at each point it gives a
 basis of the tangent space.  See \figureref{fig:circle-tangent}.
 
 \begin{myfig}
-\mypdftfig{circle-tangent}{A circle where r is less than 0 inside and r is greater than 0 outside.
+\mypdftfig{circle-tangent}{%
+A circle where r is less than 0 inside and r is greater than 0 outside.
 At the rightmost point the gradient of r points horizontally outward
-and the tangent vector X equals y d by dx minus x d by dy
+and the tangent vector X equals y times d by dx minus x times d by dy
 points straight down.}
 \caption{Tangent vector to a circle.\label{fig:circle-tangent}}
 \end{myfig}
@@ -5395,10 +5408,12 @@ See \figureref{fig:deffun-graph}.
 \end{prop}
 
 \begin{myfig}
-\mypdftfig{deffun-graph}{With axes labeled x and y, the graph of y equals phi of x,
-a convex-looking curve tangent to the x axis at the origin.
-The region U above the graph, where y is greater than phi of x,
-is shaded.}
+\mypdftfig{deffun-graph}{%
+With axes labeled x and y, the graph of y equals phi of x
+is shown and the area above the graph is shaded
+and labeled as y is greater than phi of x.
+The graph goes through the origin and is tangent to the x axis
+at the origin.}
 \caption{Defining a domain as a graph.\label{fig:deffun-graph}}
 \end{myfig}
 
@@ -6284,11 +6299,12 @@ group law $(z,\Re w)(z',\Re w') =
 \end{example}
 
 \begin{myfig}
-\includegraphics[alt={3D surface plot of the Lewy hypersurface,
-a parabolic trough opening upward, with the z axis
-along the bottom of the trough, the real part of w axis
-horizontal and perpendicular to it,
-and the imaginary part of w axis pointing up.}]{figures/lewy-hyper}
+\includegraphics[alt={%
+3D surface plot, a parabolic valley opening upward,
+with the horizontal z axis
+perpendicular to it and the horizontal real part of w axis
+along the valley.  The vertical axis is imaginary part of w.%
+}]{figures/lewy-hyper}
 \caption{Lewy hypersurface.\label{fig:lewy-hyper}}
 \end{myfig}
 
@@ -6465,7 +6481,8 @@ $U$ is strongly pseudoconvex at $p$ if and only if $U'$ is strongly pseudoconvex
 \end{thm}
 
 \begin{myfig}
-\mypdftfig{bndry-bihol}{Left: a shaded domain U with a point p on its boundary and
+\mypdftfig{bndry-bihol}{%
+Left: a shaded domain U with a point p on its boundary and
 a neighborhood V of p.
 Right: a shaded domain U prime with a point q on its boundary and
 a neighborhood V prime of q.
@@ -6883,13 +6900,15 @@ Also, we make a ``picture'' of the analytic discs $\varphi_s$ giving the ``tomat
 In the figure, the $U$ is below its boundary $\partial U$, unlike usually.
 
 \begin{myfig}
-\mypdftfig{hartogs-figure-tomato}{Left: with axes labeled modulus of z sub 1 and modulus of w minus i s,
+\mypdftfig{hartogs-figure-tomato}{%
+Left: with axes labeled modulus of z sub 1 and modulus of w minus i s,
 a shaded Hartogs figure H, consisting of the rectangle of
 height epsilon and the vertical strip of width 2 epsilon around lambda,
 going up to s plus epsilon.
-A parabola-like curve, the boundary of U, touches the vertical axis
-at height s, with U below it.
-The origin is labeled (z,w) equals (0,0).
+A upward facing parabola-like curve, the boundary of U,
+touches the vertical axis
+at height s, with U below it, where the parabola touches
+the vertical axis is labeled as z comma w equals 0 comma 0.
 Right: the same boundary of U, with a cylinder underneath it
 labeled "Tomato can of analytic discs",
 with horizontal slices labeled phi sub s and the top slice labeled phi,
@@ -7052,7 +7071,8 @@ The picture is analogous for subharmonic functions for $n > 1$,
 but it is harder to draw.
 
 \begin{myfig}
-\mypdftfig{convexfunc}{The graph of a convex function y equals f of x on an interval
+\mypdftfig{convexfunc}{%
+The graph of a convex function y equals f of x on an interval
 from x equals alpha to x equals beta, together with a line
 y equals g of x crossing the graph at both endpoints.
 The graph of f lies below the line between alpha and beta.}
@@ -7140,11 +7160,13 @@ weighted more and more as $r \to 1$.
 See \figureref{fig:poisson-kernel}.
 
 \begin{myfig}
-\includegraphics[width=0.5\textwidth,alt={Graphs of three bell-shaped curves on the interval from minus pi to pi,
+\includegraphics[width=0.5\textwidth,alt={%
+Graphs of three bell-shaped curves on the interval from minus pi to pi,
 each with its peak at 0.
 The peak heights are approximately 0.48, 0.9, and 2,
 and the taller the peak the narrower the curve and the
-closer it is to 0 away from the origin.}]{figures/poisson-kernel}
+closer it is to 0 away from the origin.%
+}]{figures/poisson-kernel}
 \caption{Graph of $P_r$ for $r=0.5$,
 $r=0.7$, and $r=0.85$ on $[-\pi,\pi]$.\label{fig:poisson-kernel}}
 \end{myfig}
@@ -7674,10 +7696,12 @@ how these functions work,
 see \figureref{fig:graph-of-mollifier}.
 
 \begin{myfig}
-\includegraphics[width=0.5\textwidth,alt={Graphs of three bump functions centered at 0, which are zero
+\includegraphics[width=0.5\textwidth,alt={%
+Graphs of three bump functions centered at 0, which are zero
 outside the intervals from minus 1 to 1, minus 0.5 to 0.5,
 and minus 0.25 to 0.25, with peak heights approximately 0.37, 0.74,
-and 1.47 respectively.}]{figures/graph-of-mollifier}
+and 1.47 respectively.%
+}]{figures/graph-of-mollifier}
 \caption{Graphs of $e^{-1/(1-x^2)}$,
 $\frac{1}{0.5}e^{-1/(1-{(x/0.5)}^2)}$, and
 $\frac{1}{0.25}e^{-1/(1-{(x/0.25)}^2)}$.\label{fig:graph-of-mollifier}}
@@ -7966,12 +7990,14 @@ The maximum principle shows that
 for all $z \in \overline{\Delta}$ and all $t > 0$.
 
 \begin{myfig}
-\mypdftfig{radosthm}{A disc Delta split by a curve into two parts.
-The upper part is Delta prime, where f is not zero, and
-t log modulus of f is less than 0 on its boundary arc.
-The shaded lower part is W, which is Delta minus Delta prime,
-where f equals 0 and t log modulus of f equals minus infinity.
-On the curve separating the two parts, P u minus u equals 0.}
+\mypdftfig{radosthm}{%
+A disc Delta split by a curve into two parts.
+The part where f is not zero is labeled as Delta prime.
+The part where f is zero is labeled as W equal Delta minus Delta prime.
+On W, t log modulus of f equals minus infinity.
+On the boundary of the disc we have that 
+t log modulus of f is less than 0 and also that 
+P u minus u equals 0.}
 \caption{Proof of Rad\'o's theorem.\label{fig:radosthm}}
 \end{myfig}
 
@@ -8128,10 +8154,12 @@ we do replace discs with line segments,
 see the exercises below.
 
 \begin{myfig}
-\mypdftfig{contprinc}{A domain with a sequence of line segments with black dots at their
-endpoints.  The segments get closer to a limit segment near the bottom,
-where the boundary of the domain bends in towards the segments.
-The endpoints of the segments approach the boundary of the domain.}
+\mypdftfig{contprinc}{%
+A domain with a sequence of line segments in the domain
+with black dots at their endpoints.
+The segments get closer to a limit segment
+which touches the boundary of the domain with its inside
+but whose endpoints lie in the domain.}
 \caption{Failure of the continuity principle.\label{fig:contprinc}}
 \end{myfig}
 
@@ -8275,7 +8303,8 @@ and we are done.
 See \figureref{fig:distfun-hartogs} for the setup.
 
 \begin{myfig}
-\mypdftfig{distfun-hartogs}{Left: a domain U with a point z and the largest disc around z
+\mypdftfig{distfun-hartogs}{%
+Left: a domain U with a point z and the largest ball around z
 that fits in U, which touches the boundary of U.
 Its radius is labeled rho of z.
 Right: the same domain U with the point z and a line segment through z
@@ -8452,11 +8481,13 @@ the distance to $\partial U$.  The setup is illustrated in
 \figureref{fig:hartogs-pseudoconvex-local}.
 
 \begin{myfig}
-\mypdftfig{hartogs-pseudoconvex-local}{A domain U and a ball W centered at a point p on the boundary of U.
+\mypdftfig{hartogs-pseudoconvex-local}{%
+A domain U and a ball W centered at a point p on the boundary of U.
 The part of the boundary of U inside W is drawn in thick black,
 and the part of the boundary of W inside U is drawn in thick gray.
-A smaller ball B is centered at p, and a point q inside B and U
-has a dotted ball of radius r over 2 around it.}
+A ball B of half the radius is centered at p, and a point q inside B and U
+has a dotted ball of radius r over 2 around q which fits entirely within W
+and also contains also.}
 \caption{Local Hartogs pseudoconvexity.\label{fig:hartogs-pseudoconvex-local}}
 \end{myfig}
 
@@ -8970,10 +9001,16 @@ K + \Delta = \bigcup_{q \in K} \Delta_r(q) \subsetsubset U.
 See \figureref{fig:cart-thul-fig}.
 
 \begin{myfig}
-\mypdftfig{cart-thul-fig}{A shaded compact set K inside a dashed region labeled K plus Delta,
+\mypdftfig{cart-thul-fig}{%
+A shaded compact set K inside a dashed region labeled K plus Delta,
 and a boundary of U drawn as a curve nearby.
-A point p outside of K lies in a rectangle labeled Delta sub r of p,
-which pokes outside the dashed region and touches the boundary of U.}
+There is a point p that is outside K plus Delta,
+but seems like it could be within some sort of hull of K
+as K curves around it.
+A small rectangle is centered 
+at p and labeled Delta sub r of p.
+This rectangle goes outside of U and hence
+contains points of the boundary of U.}
 \caption{Point in the hull closer to the boundary than closest
 point of $K$.\label{fig:cart-thul-fig}}
 \end{myfig}
@@ -10196,9 +10233,10 @@ identity.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{zero-onbound}{A shaded domain U with a bold boundary curve, where f equals 0.
-A disc Delta is centered at a point p on the boundary.
-Inside the disc, g equals f on the U side and g equals 0 on the other side.}
+\mypdftfig{zero-onbound}{%
+A shaded domain U with a bold boundary curve, where f equals 0.
+A circular neighborhood Delta is centered at a point p on the boundary.
+Inside Delta, g equals f on the U side and g equals 0 on the other side.}
 \caption{Extending a function zero on the boundary.\label{fig:zero-onbound}}
 \end{myfig}
 
@@ -10522,10 +10560,11 @@ $B_{3r/4}(0)$ and zero elsewhere.  Such a $g$ is called a
 \emph{\myindex{cutoff function}}.
 
 \begin{myfig}
-\mypdftfig{cutoff-bt}{Two concentric discs.  On the inner shaded disc of radius r over 2,
+\mypdftfig{cutoff-bt}{%
+Two concentric balls.  On the inner shaded ball of radius r over 2,
 g is identically 1.  On the lighter annulus between radius r over 2
 and radius r, g is between 0 and 1.
-Outside the disc of radius r, g is identically 0.}
+Outside the ball of radius r, g is identically 0.}
 \caption{Cutoff function.\label{fig:cutoff-bt}}
 \end{myfig}
 
@@ -10584,8 +10623,10 @@ $x$ directions, then take a single fixed point $y'$ in the $s$ variables and mak
 cylinder.  See \figureref{fig:cylinder-bt}.
 
 \begin{myfig}
-\mypdftfig{cylinder-bt}{A cylinder D with the x axis horizontal and the s axis vertical.
-The base of the cylinder is a disc of radius r in the x directions.
+\mypdftfig{cylinder-bt}{%
+A vertical cylinder D with the x axis horizontal and the s axis vertical.
+The base of the cylinder is a ball of radius r in the x directions
+centered at the origin.
 On the s axis, the point t y prime lies inside the cylinder
 and the point y prime is at the top.}
 \caption{Cylinder $D$.\label{fig:cylinder-bt}}
@@ -11123,14 +11164,16 @@ As $(D \times W) \cap M \subset K$, we have $\partial \Delta \subset K$.
 See \figureref{fig:lewy-extension-figure}.
 
 \begin{myfig}
-\mypdftfig{lewy-extension-figure}{With z sub 1 as the horizontal axis and (z prime, w) as the vertical axis,
+\mypdftfig{lewy-extension-figure}{%
+With z sub 1 as the horizontal axis and (z prime, w) as the vertical axis,
 a curved hypersurface M, shaped like a bowl, splits the space into
-r less than 0 inside and r greater than 0 outside.
-A horizontal line where (z prime, w) is fixed cuts the bowl.
+r less than 0 above it and r greater than 0 below it.
+A horizontal line cuts the bowl.
 The part of the line inside the bowl is the bold segment Delta,
 whose two endpoints form the boundary of Delta and lie on M.
-The bottom part of M, drawn in thick gray, is K, and a dotted box
-around the segment is D times W.}
+The bottom part of M, drawn in thick gray, is K and it also
+includes the boundary of Delta.  A dotted box
+labeled D times W is drawn around the segment Delta.}
 \caption{Proof of Lewy extension.\label{fig:lewy-extension-figure}}
 \end{myfig}
 
@@ -11374,7 +11417,8 @@ $\Delta_r(z) \subsetsubset U$.  See \figureref{fig:cauchy-pompeiu}.
 
 \begin{myfig}
 %NOTE: Same as the figure for fig:usingstokes
-\mypdftfig{cauchy-pompeiu}{Shaded domain U with a small lighter disc
+\mypdftfig{cauchy-pompeiu}{%
+Shaded domain U with a small lighter disc
 Delta sub r of z around a point z inside it.}
 \caption{Proof of Cauchy--Pompeiu.\label{fig:cauchy-pompeiu}}
 \end{myfig}
@@ -11668,8 +11712,10 @@ then $\psi$ is identically zero
 simply from its definition.  See \figureref{fig:dbarcpt-fig}.
 
 \begin{myfig}
-\mypdftfig{dbarcpt-fig}{With axes labeled z sub 1 and z sub 2 through z sub n,
-a shaded blob where g is not 0 in a middle horizontal band,
+\mypdftfig{dbarcpt-fig}{%
+With horizontal axis labeled z sub 1 and 
+the vertical axis labeled z sub 2 through z sub n,
+a shaded blob where g is not 0 sits in a middle horizontal band,
 and two shaded bands above and below, where
 z sub 2 through z sub n are large so psi equals 0.
 The d-bar of psi equals 0 in all three bands
@@ -11737,7 +11783,8 @@ See \figureref{fig:hartogs-fig}.
 \end{thm}
 
 \begin{myfig}
-\mypdftfig{hartogs-fig}{A shaded domain U with a darker compact set K inside it.}
+\mypdftfig{hartogs-fig}{%
+A shaded domain U with a darker compact set K inside it.}
 \caption{Hartogs phenomenon.\label{fig:hartogs-fig}}
 \end{myfig}
 
@@ -12389,7 +12436,8 @@ d \zeta \wedge d \bar{\zeta} .
 
 \begin{myfig}
 %NOTE: Same as the figure for proof of Cauchy--Pompeiu
-\mypdftfig{cauchy-pompeiu}{Shaded domain U with a small lighter disc
+\mypdftfig{cauchy-pompeiu}{%
+Shaded domain U with a small lighter disc
 Delta sub r of z around a point z inside it.}
 \caption{Using Stokes.\label{fig:usingstokes}}
 \end{myfig}
@@ -12621,7 +12669,8 @@ We define $\omega$ on $\Delta$ by simply letting $\omega =
 \omega_k$ on $\Delta_k$.
 
 \begin{myfig}
-\mypdftfig{discsdolbeault}{Four nested rectangles representing the polydiscs
+\mypdftfig{discsdolbeault}{%
+Four nested rectangles representing the polydiscs
 Delta sub k plus 3, Delta sub k plus 2, Delta sub k plus 1, and Delta sub k,
 from outside in.
 On Delta sub k plus 3, d-bar sigma equals eta and
@@ -12793,11 +12842,12 @@ as an exercise in the previous section.
 \end{example}
 
 \begin{myfig}
-\mypdftfig{extendingtoball}{A circle representing U equals the ball of radius 2 around (0,1),
-cut by a horizontal line L.
+\mypdftfig{extendingtoball}{%
+A circle representing U equals the ball of radius 2 around (0,1),
+is cut below its equator by a horizontal line L.
 The part of L inside the circle is drawn bold and labeled U intersect L.
-Two dotted vertical lines go up from the endpoints of that segment
-to the circle.}
+Two dotted vertical lines mark the part of the ball that can be reached
+by moving vertically from U intersect L.}
 \caption{Extending $f$ from a hyperplane to the
 ball.  It is easy to extend to within the dotted lines.\label{fig:extendingtoball}}
 \end{myfig}
@@ -12896,11 +12946,14 @@ neighborhood of $\{ z \in U : (z',0) \notin U \cap L \}$.
 See \figureref{fig:extendingcutoff}.
 
 \begin{myfig}
-\mypdftfig{extendingcutoff}{A domain U cut by a horizontal line L.
+\mypdftfig{extendingcutoff}{%
+A domain U cut by a horizontal line L at the bottom.
 The part of L inside U is drawn bold and labeled U intersect L.
 A dotted curve around U intersect L bounds the region where
-chi is identically 1.  The region to the right of a second dotted
-curve is where chi is identically 0.}
+chi is identically 1.
+The part of U that cannot be reached by simply moving
+vertically from U intersect L is cut off by a dotted curve
+and inside the curve chi is identically 0.}
 \caption{The cutoff function $\chi$.
 Note that $\chi \equiv 0$ on a neighborhood of where it is not trivial
 to extend $\psi$.\label{fig:extendingcutoff}}
@@ -13076,8 +13129,9 @@ through $z_0$, which we know is impossible, so no such $G$ exists.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{extendingdohVW}{A domain U and a shaded domain W overlapping it,
-with a darker disc V inside both U and W.
+\mypdftfig{extendingdohVW}{%
+A domain U and a shaded domain W overlapping it,
+with a darker ball V inside both U and W.
 The boundary of V touches the boundary of U at a point z sub 0,
 and a line L passes through V and z sub 0.}
 \caption{Location of $z_0$ and the placement of $V$ and $L$ with
@@ -14724,27 +14778,32 @@ We will consider the zeros of
 $z_n \mapsto f(z',z_n)$ for $z' \in V'$.  See \figureref{fig:wprepdiv}.
 
 \begin{myfig}
-\mypdftfig{wpreppoly}{A domain U drawn with a dotted boundary, with axes z prime horizontal and
+\mypdftfig{wpreppoly}{%
+A domain U drawn with a dotted boundary, with axes z prime horizontal and
 z sub n vertical.
-A shaded rectangle V around the origin, its top and bottom sides
+A shaded rectangle V sits centered at the origin, its top and bottom sides
 in thick gray labeled V prime times boundary of D.
 The vertical axis through the rectangle is drawn thick and labeled
 0 times the closure of D, and a dashed vertical line is next to it.
 Several curves labeled zeros of f pass through the origin
-and exit the rectangle through its left and right sides.}
+and exit the rectangle through its left and right sides,
+not touching the top and bottom.}
 \caption{Setting up the neighborhood $V$.  The two discs in
 \figureref{fig:wprepdiv} are the vertical thick black line and the
 thin dashed line.\label{fig:wpreppoly}}
 \end{myfig}
 
 \begin{myfig}
-\mypdftfig{wprepdiv}{Two shaded squares, each containing a disc D.
+\mypdftfig{wprepdiv}{%
+Two shaded squares, each containing a disc D.
 Left: the z sub n plane where z prime equals 0, with a single point
-z sub n equals 0, labeled zero of z sub n maps to f of 0 comma z sub n
+z sub n equals 0 at the center of D and
+labeled as zero of z sub n maps to f of 0 comma z sub n
 of order k.
 Right: the z sub n plane where z prime is in V prime,
 with four points alpha sub 1 of z prime through alpha sub 4 of z prime,
-labeled the k (k equals 4) zeros of z sub n maps to f of z prime comma z sub n.}
+labeled as the k (k equals 4) zeros of
+z sub n maps to f of z prime comma z sub n.}
 \caption{The zeros of $z_n \mapsto f(z',z_n)$.\label{fig:wprepdiv}}
 \end{myfig}
 
@@ -14868,7 +14927,8 @@ and $c_0(z_1) = \alpha_1(z_1)\alpha_2(z_1) = -z_1$ are holomorphic.
 See \figureref{fig:sqrt}.
 
 \begin{myfig}
-\mypdftfig{realimagsqrt}{Two 3D surface plots side by side:
+\mypdftfig{realimagsqrt}{%
+Two 3D surface plots side by side:
 the real part (left) and the imaginary part (right) of
 both branches of the square root of z sub 1 over the z sub 1 plane.
 Each plot shows two sheets that meet along a half line from the origin.
@@ -15364,10 +15424,12 @@ the boundary.  So $\lambda$ can be picked to go
 around all the zeros of $z_n \mapsto f(z',z_n)$ exactly once for $z'$ near $p'$.
 
 \begin{myfig}
-\mypdftfig{curve-around-each-zero}{The z sub n plane for fixed p prime, with four points, the roots
-alpha sub 1 of p prime through alpha sub 4 of p prime of
+\mypdftfig{curve-around-each-zero}{%
+The z sub n plane for fixed p prime, with four points,
+alpha sub 1 of p prime through alpha sub 4 of p prime,
+labeled as the roots of
 z sub n maps to f of p prime comma z sub n.
-Each root has a small counterclockwise circle gamma around it,
+Each root has a small counterclockwise circle labeled gamma around it,
 and a large closed path lambda goes around all four of them once.}
 \caption{Curve around each zero.\label{fig:curve-around-each-zero}}
 \end{myfig}
@@ -15990,12 +16052,13 @@ See \figureref{fig:cuspintersect} for a
 plot of $X \cap \R^2$.
 
 \begin{myfig}
-\mypdftfig{cusp-intersect}{Two plots, each on a square from minus 1 to 1 vertically.
+\mypdftfig{cusp-intersect}{%
+Two plots in a small region around the origin.
 Left: the cusp, two curves starting at the origin and going
 up and down to the right, meeting tangentially at the origin
 in a sharp point.
-Right: two straight lines crossing at the origin,
-the diagonals z sub 2 equals z sub 1 and z sub 2 equals minus z sub 1.}
+Right: two straight diagonal lines crossing at the origin,
+z sub 2 equals z sub 1 and z sub 2 equals minus z sub 1.}
 \caption{The cusp $C$ (left), and the intersecting manifolds $X$
 (right).\label{fig:cuspintersect}}
 \end{myfig}
@@ -16395,8 +16458,9 @@ is given in
 \end{example}
 
 \begin{myfig}
-\includegraphics[alt={Plot of a parabola opening to the right, with its vertex at the origin,
-going through the points (1,1) and (1,minus 1).}]{figures/sidewaysparabola}
+\includegraphics[alt={%
+Plot of a parabola opening to the right, with its vertex at the origin.%
+}]{figures/sidewaysparabola}
 \caption{The sideways parabola $z_2^2-z_1=0$ for real $z_1$ and $z_2$.
 For each nonzero $z_1$, there are two $z_2$s (for $z_1 < 0$ these
 are not real).  For each fixed $z_2$, there is exactly
@@ -16510,7 +16574,8 @@ We define $\sF$ by repeating for each
 $q \in X_{\mathit{reg}} \cap V$.
 
 \begin{myfig}
-\mypdftfig{Xsingvariety}{A box D containing several curves labeled X, all passing through the
+\mypdftfig{Xsingvariety}{%
+A box D containing several curves labeled X, all passing through the
 origin, with axes z prime horizontal and z sub n vertical.
 A dotted region V is around the origin.
 A vertical line L and a slightly tilted line L tilde pass through a point
@@ -16631,10 +16696,13 @@ See \figureref{fig:locallyredcurve} for a plot in two real dimensions.
 \end{example}
 
 \begin{myfig}
-\includegraphics[alt={Plot of a curve that makes a loop starting at the point (1,0),
+\includegraphics[alt={%
+Plot of a curve in the right half plane
+that makes a loop starting at the point (1,0),
 going left through the origin and back to (1,0),
 where it crosses itself and continues to the right as two branches,
-one going up and one going down.}]{figures/locallyredcurve}
+one going up and one going down.%
+}]{figures/locallyredcurve}
 \caption{Locally reducible curve.\label{fig:locallyredcurve}}
 \end{myfig}
 
@@ -16827,14 +16895,19 @@ See \figureref{fig:puiseux} for an example.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{puiseux}{Left: a disc D with a horizontal segment N from the center to the left
-edge, and a long circular arrow labeled xi to the fourth going
+\mypdftfig{puiseux}{%
+Left: a disc D centered at the origin 
+with a horizontal segment N corresponding to
+the negative real line from the center to the left
+edge, and a circular arrow labeled xi to the fourth 
+starting on the positive real axis and going
 counterclockwise half way around the center to N.
 Right: a disc cut by two diagonal lines into four sectors labeled
 alpha sub 1 of xi to the fourth, alpha sub 2 of xi to the fourth,
 alpha sub 3 of xi to the fourth, and alpha sub 4 of xi to the fourth,
 going counterclockwise starting at the right.
-A short circular arrow labeled xi goes counterclockwise in the first sector.}
+A short circular arrow labeled xi goes counterclockwise in the first sector
+starting on the positive real axis.}
 \caption{Proving Puiseux with $m = k = 4$.  The permutation $\sigma$ takes
 $1$ to $2$, $2$ to $3$, $3$ to $4$,
 and $4$ to $1$.  As $\xi$ moves along the short circular arrow on the right, $\xi^4$
@@ -16981,8 +17054,10 @@ See \figureref{fig:hyperquadgraph}.
 \end{example}
 
 \begin{myfig}
-\includegraphics[width=0.4\textwidth,alt={3D surface plot of a saddle with two straight lines crossing
-at the center of the saddle lying in the surface.}]{figures/hyperquadgraph}
+\includegraphics[width=0.4\textwidth,alt={%
+3D surface plot of a saddle with two straight lines crossing
+at the center of the saddle lying in the surface.%
+}]{figures/hyperquadgraph}
 \caption{A trace of the hypersurface in the $(\Re z_1,\Re z_2,\Im w)$
 space.  The traces of the two complex lines $L_0$ and $L_{\pi}$ in the plane
 $w=0$ corresponding to 
@@ -17074,10 +17149,11 @@ without mentioning the $U$ or $r$, one means some small enough
 representative of $\Sigma_q$ or the germ itself.
 
 \begin{myfig}
-\mypdftfig{segrefig}{A diagram with the horizontal axis labeled z and the vertical axis labeled
+\mypdftfig{segrefig}{%
+A diagram with the horizontal axis labeled z and the vertical axis labeled
 zeta.  The diagonal line zeta equals z-bar is drawn, and a surface
 labeled script M sits along the diagonal.
-The part of the diagonal inside script M is drawn bold and is labeled "M"
+The part of the diagonal inside script M is drawn bold and is labeled M
 in quotation marks.
 A horizontal line at the height q-bar cuts script M in a thick gray segment,
 and the projection of this segment onto the z axis is a thick gray
@@ -17272,11 +17348,10 @@ The picture would look as in \figureref{fig:forndied}.
 \end{proof}
 
 \begin{myfig}
-\mypdftfig{forndied}{Part of a disc, with a vertical line Re z sub 1 equals 1 touching
-the disc at the point p on its rightmost edge.
-The shaded closure of S lies inside the disc and reaches p,
-and several curves inside the shaded set,
-the subvarieties Y, get closer and closer to p.}
+\mypdftfig{forndied}{%
+Part of a ball, with a vertical line Re z sub 1 equals 1 touching
+the ball tangentially at the point p on its rightmost edge.
+Several curves inside the shaded set get closer and closer to p.}
 \caption{Contradicting the maximum principle at $p$.\label{fig:forndied}}
 \end{myfig}
 
@@ -18466,10 +18541,13 @@ Note that $W$ is a bigger neighborhood in $\R^n$ than
 the image $\varphi(U)$.
 
 \begin{myfig}
-\mypdftfig{manif-bound}{Two diagrams.
-Left, labeled "Interior point": a shaded set M with boundary
-partial M in R to the n, and a shaded half-plane H to the k with
-boundary partial H to the k.
+\mypdftfig{manif-bound}{%
+Two diagrams.
+Left, labeled "Interior point": in R to the n,
+a shaded set M with piece of
+the boundary of M in thick black line,
+and a shaded half-plane H to the k with
+its boundary marked in thick black line.
 A neighborhood U of a point q in the interior of H to the k is
 mapped by phi to a point p in the interior of M, and W is a dotted
 neighborhood of p.
