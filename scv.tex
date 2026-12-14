@@ -49,7 +49,6 @@
   \providecommand{\lxFcn}[1]{#1}
   \providecommand{\lxID}[1]{#1}
   \usepackage{vogtwidebar}
-  \usepackage{tabto}
   \usepackage{cellspace}
 \fi 
 
@@ -402,23 +401,6 @@
 }{%
     \end{enumerate}
 }
-\iflatexml
-  \newenvironment{expartshor}[1]{%
-    \leavevmode\begin{enumerate}[a),noitemsep,topsep=0pt,parsep=0pt,partopsep=0pt]
-  }{%
-    \end{enumerate}
-  }
-\else
-  \newenvironment{expartshor}[1]{%
-    \begingroup%
-    \NumTabs{#1}%
-    \leavevmode%
-    \par%
-    \begin{enumerate*}[a),itemjoin={\tab}]
-  }{%
-    \end{enumerate*}\endgroup\par
-  }
-\fi
 
 \iflatexml
   \newenvironment{myfig}{%
